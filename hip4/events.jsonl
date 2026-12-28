@@ -1,3 +1,7 @@
 {"ts": 1798499124.861, "kind": "quote", "outcome": 90905, "side": "bid", "px": 0.58854, "qty": 17, "purpose": "open", "fair": 0.6428, "width": 0.0477, "book": [0.58754, 0.68146]}
 {"ts": 1798499124.861, "kind": "quote", "outcome": 90905, "side": "ask", "px": 0.691, "qty": 33, "purpose": "open", "fair": 0.6428, "width": 0.0477, "book": [0.58754, 0.68146]}
 {"ts": 1798499124.861, "kind": "run", "run_id": 1, "status": "OK", "market": 90905, "quotes": 2, "fills": 0, "equity": 30.0, "cash": 30.0, "realized": 0.0, "unrealized": 0.0, "fees": 0.0, "skips": {"type sports": 185, "24h volume < $500": 109, "type other": 39, "averaged-price settlement": 36, "type touch": 30, "type range/scalar": 29, "under 6h to expiry": 9, "type external-feed": 5}}
+{"ts": 1798499273.656, "kind": "cancel_all", "n": 2, "reason": "re-quote each run"}
+{"ts": 1798499273.656, "kind": "quote", "outcome": 90905, "side": "bid", "px": 0.618, "qty": 17, "purpose": "open", "fair": 0.6743, "width": 0.0561, "book": [0.637, 0.7272]}
+{"ts": 1798499273.656, "kind": "quote", "outcome": 90905, "side": "ask", "px": 0.731, "qty": 38, "purpose": "open", "fair": 0.6743, "width": 0.0561, "book": [0.637, 0.7272]}
+{"ts": 1798499273.656, "kind": "run", "run_id": 2, "status": "OK", "market": 90905, "quotes": 2, "fills": 0, "equity": 30.0, "cash": 30.0, "realized": 0.0, "unrealized": 0.0, "fees": 0.0, "skips": {"type sports": 185, "24h volume < $500": 108, "type other": 39, "averaged-price settlement": 36, "type touch": 30, "type range/scalar": 29, "under 6h to expiry": 9, "type external-feed": 5}}
