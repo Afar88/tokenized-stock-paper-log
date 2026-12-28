@@ -1,6 +1,6 @@
 # Paper trading summary
 
-Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/Afar88/tokenized-stock-scanner) paper bot. Regenerated on every sync by `ci/summary.py`. All times UTC. Not financial advice.
+Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/Afar88/tokenized-stock-scanner) repo's HIP-4 paper market-maker. Regenerated on every sync by `ci/summary.py`. All times UTC. Not financial advice.
 
 ## HIP-4 market maker (paper)
 
@@ -18,7 +18,11 @@ Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no 
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | [2026-12-28](hip4/reports/2026-12-28.md) | 1 | 2 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
 
-## Totals
+## Archived: tokenized-stock paper bot (retired 2026-12-28)
+
+No longer synced. The stock bot was retired on 2026-12-28; its code is in the scanner repo's git history and its last state on its `paper-data` branch. The figures below are frozen from `reports/` and `db/paper_trades.db` in this repo.
+
+### Totals
 
 - **Days covered:** 1 (2026-12-28 to 2026-12-28)
 - **Total runs logged:** 6
@@ -29,17 +33,17 @@ Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no 
 - **Best executable net edge seen:** +0.069% on MRVLc xyz:MRVL (2026-12-28 21:51 UTC); the gap mode's entry threshold is +0.15% (the bot ran in funding-carry mode from 2026-12-28 and in maker mode since 2026-12-29)
 - **Ledger snapshot (`db/paper_trades.db`):** 0 positions ever opened, 0 open, 0 closed, realized $+0.00, unrealized $+0.00, win rate n/a
 
-## Maker book (from the ledger snapshot)
+### Maker book (from the ledger snapshot)
 
 - **Realized net:** $+0.00 = short PnL $+0.00 + token PnL $+0.00 - fees $+0.00 - gas $+0.00 + funding $+0.00 (no round trips yet)
 - **Realized APR on capital:** n/a on $7,500 since 2026-12-28T22:30 UTC (open inventory is in `reports/latest.md`)
 - **Quotes:** asks filled 0/0, closing bids filled 0/0; 0 round trips, 0 open, 0 taker entries; average adverse selection n/a (fair at hedge vs our ask)
 - Paper fills are conservative (HL 1m candles must trade through a quote by a tick before the next run; hedge at the next run's executable quote). A real maker bot re-quotes within seconds.
 
-## Per day
+### Per day
 
 | Day | Mode | Runs | OK | NO_DATA | ERROR | Opened | Closed | Best net | Best route | Open at end | PnL at end | Strategy net | Strategy APR |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: | ---: |
 | [2026-12-28](reports/2026-12-28.md) | maker | 6 | 6 | 0 | 0 | 0 | 0 | +0.069% | MRVLc xyz:MRVL | 0 | $+0.00 | $+0.00 | n/a |
 
-Latest run in full: [reports/latest.md](reports/latest.md).
+Last stock-bot run in full: [reports/latest.md](reports/latest.md).
