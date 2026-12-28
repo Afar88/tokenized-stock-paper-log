@@ -91,6 +91,36 @@ def db_stats(db: Path) -> dict | None:
                             "open": c[6], "open_margin": c[7], "open_notional": c[8], "rotations": c[9],
                             "budget": float(meta.get("carry_budget_usd") or 0), "reserve0": float(meta.get("initial_reserve_usd") or 0),
                             "started": meta.get("carry_started_at")}
+        tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        if "maker_positions" in tables:
+            meta = dict(con.execute("SELECT key, value FROM meta").fetchall()) if "meta" in tables else {}
+            rows = [dict(zip([c[0] for c in cur.description], r)) for cur in [con.execute("SELECT * FROM maker_positions")]
+                    for r in cur.fetchall()]
+            closed = [r for r in rows if r["status"] == "CLOSED"]
+            parts = {"perp": 0.0, "token": 0.0, "fees": 0.0, "gas": 0.0, "funding": 0.0, "net": 0.0}
+            for r in closed:
+                q = float(r["short_qty"])
+                perp = q * (float(r["short_px"]) - float(r["cover_px"] or 0)) if r["cover_px"] else 0.0
+                tok = float(r["sell_usd"] or 0) - float(r["hedge_cost_usd"] or 0) if r["sell_usd"] is not None else 0.0
+                fees = float(r["short_fee_usd"] or 0) + float(r["cover_fee_usd"] or 0)
+                gas = float(r["hedge_gas_usd"] or 0) + float(r["sell_gas_usd"] or 0)
+                fund = float(r["funding_usd"] or 0)
+                for k, v in (("perp", perp), ("token", tok), ("fees", fees), ("gas", gas), ("funding", fund)):
+                    parts[k] += v
+                parts["net"] += perp + tok - fees - gas + fund
+            orders = {(a, b): n for a, b, n in con.execute(
+                "SELECT side, status, COUNT(*) FROM maker_orders GROUP BY side, status")} if "maker_orders" in tables else {}
+            adv = [(float(r["fair_at_hedge"]) / float(r["short_px"]) - 1) * 100 for r in rows
+                   if r["fair_at_hedge"] and r["entry_kind"] == "maker"]
+            out["maker"] = {"positions": len(rows), "closed": len(closed),
+                            "open": sum(1 for r in rows if r["status"] != "CLOSED"),
+                            "takers": sum(1 for r in rows if r["entry_kind"] == "taker"),
+                            "asks": sum(n for (a, _), n in orders.items() if a == "ASK_OPEN"),
+                            "asks_filled": orders.get(("ASK_OPEN", "FILLED"), 0),
+                            "bids": sum(n for (a, _), n in orders.items() if a == "BID_CLOSE"),
+                            "bids_filled": orders.get(("BID_CLOSE", "FILLED"), 0),
+                            "adverse": (sum(adv) / len(adv)) if adv else None, **parts,
+                            "capital": float(meta.get("maker_capital_usd") or 0), "started": meta.get("maker_started_at")}
         con.close()
         return out
     except sqlite3.Error as exc:
@@ -162,7 +192,7 @@ def main() -> int:
             L.append(f"- **Cumulative paper PnL:** {usd(cum)} (realized {usd(last['r'])}, unrealized {usd(last['u'])})")
         if best[0] is not None:
             L.append(f"- **Best executable net edge seen:** {pct(best[0])} on {best[1]} ({best[2]}); the gap mode's entry threshold "
-                     "is +0.15% (the bot runs in funding-carry mode since 2026-12-28)")
+                     "is +0.15% (the bot ran in funding-carry mode from 2026-12-28 and in maker mode since 2026-12-29)")
         if db and "error" not in db:
             wr = f"{100*db['wins']/db['closed']:.1f}%" if db["closed"] else "n/a"
             L.append(f"- **Ledger snapshot (`db/paper_trades.db`):** {db['opened_total']} positions ever opened, "
@@ -190,8 +220,28 @@ def main() -> int:
                   f"- **Positions:** {car['positions']} carry pairs ever opened, {car['open']} open "
                   f"(${car['open_notional']:,.0f} notional), {car['rotations']} rotations",
                   "- Fees = HL taker fees + gas; DEX swap fees and price impact are inside the executable spot prices."]
+        mk = (db or {}).get("maker")
+        if mk:
+            from datetime import datetime, timezone
+            apr = None
+            if mk["started"] and mk["capital"] > 0:
+                t0 = datetime.fromisoformat(mk["started"])
+                t0 = t0 if t0.tzinfo else t0.replace(tzinfo=timezone.utc)
+                mdays = (datetime.now(timezone.utc) - t0).total_seconds() / 86400
+                apr = mk["net"] / mk["capital"] / mdays * 365 * 100 if mdays >= 1 / 24 else None
+            avg = f"{usd(mk['net'] / mk['closed'])} per round trip" if mk["closed"] else "no round trips yet"
+            L += ["", "## Maker book (from the ledger snapshot)", "",
+                  f"- **Realized net:** {usd(mk['net'])} = short PnL {usd(mk['perp'])} + token PnL {usd(mk['token'])} "
+                  f"- fees {usd(mk['fees'])} - gas {usd(mk['gas'])} + funding {usd(mk['funding'])} ({avg})",
+                  f"- **Realized APR on capital:** {('n/a' if apr is None else f'{apr:+.2f}%')} on ${mk['capital']:,.0f} "
+                  f"since {str(mk['started'])[:16]} UTC (open inventory is in `reports/latest.md`)",
+                  f"- **Quotes:** asks filled {mk['asks_filled']}/{mk['asks']}, closing bids filled {mk['bids_filled']}/{mk['bids']}; "
+                  f"{mk['closed']} round trips, {mk['open']} open, {mk['takers']} taker entries; average adverse selection "
+                  f"{pct(mk['adverse'])} (fair at hedge vs our ask)",
+                  "- Paper fills are conservative (HL 1m candles must trade through a quote by a tick before the next run; "
+                  "hedge at the next run's executable quote). A real maker bot re-quotes within seconds."]
         L += ["", "## Per day", "",
-              "| Day | Mode | Runs | OK | NO_DATA | ERROR | Opened | Closed | Best net | Best route | Open at end | PnL at end | Carry net | Carry APR |",
+              "| Day | Mode | Runs | OK | NO_DATA | ERROR | Opened | Closed | Best net | Best route | Open at end | PnL at end | Strategy net | Strategy APR |",
               "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: | ---: |"]
         for d in reversed(per_day):
             L.append(f"| [{d['day']}](reports/{d['day']}.md) | {d['mode'] or 'gap'} | {d['runs']} | {d['OK']} | {d['NO_DATA']} | {d['ERROR']} | "
