@@ -2,21 +2,44 @@
 
 Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/Afar88/tokenized-stock-scanner) paper bot. Regenerated on every sync by `ci/summary.py`. All times UTC. Not financial advice.
 
+## HIP-4 market maker (paper)
+
+Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
+
+- **Days covered:** 1 (2026-12-28 to 2026-12-28); started 2026-12-28T23:05 UTC
+- **Runs:** 1 (OK 1)
+- **Quotes posted:** 2; **fills:** 0 (0 shares); **settlements:** 0
+- **Fees paid:** $0.0000
+- **PnL:** realized $+0.00 (after fees), unrealized $+0.00
+- **Equity:** $30.00 vs $30.00 start ($+0.00, +0.00%)
+- **Latest run (2026-12-28 23:05 UTC):** OK, market #90905 SOL >= 59.1 at 12-29 06:00 UTC (daily), 2 quotes, inventory flat
+
+| Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| [2026-12-28](hip4/reports/2026-12-28.md) | 1 | 2 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
+
 ## Totals
 
 - **Days covered:** 1 (2026-12-28 to 2026-12-28)
-- **Total runs logged:** 1
-- **Runs by status:** OK 1, NO_DATA 0, ERROR 0
+- **Total runs logged:** 6
+- **Runs by status:** OK 6, NO_DATA 0, ERROR 0
 - **Paper entries opened:** 0; positions closed: 0
-- **Open positions (latest run, 2026-12-28 17:53 UTC):** 0
+- **Open positions (latest run, 2026-12-28 22:52 UTC):** 0
 - **Cumulative paper PnL:** $+0.00 (realized $+0.00, unrealized $+0.00)
-- **Best executable net edge seen:** +0.009% on AMZNc xyz:AMZN (2026-12-28 17:53 UTC); the bot's entry threshold is +0.15%
+- **Best executable net edge seen:** +0.069% on MRVLc xyz:MRVL (2026-12-28 21:51 UTC); the gap mode's entry threshold is +0.15% (the bot ran in funding-carry mode from 2026-12-28 and in maker mode since 2026-12-29)
 - **Ledger snapshot (`db/paper_trades.db`):** 0 positions ever opened, 0 open, 0 closed, realized $+0.00, unrealized $+0.00, win rate n/a
+
+## Maker book (from the ledger snapshot)
+
+- **Realized net:** $+0.00 = short PnL $+0.00 + token PnL $+0.00 - fees $+0.00 - gas $+0.00 + funding $+0.00 (no round trips yet)
+- **Realized APR on capital:** n/a on $7,500 since 2026-12-28T22:30 UTC (open inventory is in `reports/latest.md`)
+- **Quotes:** asks filled 0/0, closing bids filled 0/0; 0 round trips, 0 open, 0 taker entries; average adverse selection n/a (fair at hedge vs our ask)
+- Paper fills are conservative (HL 1m candles must trade through a quote by a tick before the next run; hedge at the next run's executable quote). A real maker bot re-quotes within seconds.
 
 ## Per day
 
-| Day | Runs | OK | NO_DATA | ERROR | Opened | Closed | Best net | Best route | Open at end | PnL at end |
-| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: | ---: |
-| [2026-12-28](reports/2026-12-28.md) | 1 | 1 | 0 | 0 | 0 | 0 | +0.009% | AMZNc xyz:AMZN | 0 | $+0.00 |
+| Day | Mode | Runs | OK | NO_DATA | ERROR | Opened | Closed | Best net | Best route | Open at end | PnL at end | Strategy net | Strategy APR |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: | ---: |
+| [2026-12-28](reports/2026-12-28.md) | maker | 6 | 6 | 0 | 0 | 0 | 0 | +0.069% | MRVLc xyz:MRVL | 0 | $+0.00 | $+0.00 | n/a |
 
 Latest run in full: [reports/latest.md](reports/latest.md).
