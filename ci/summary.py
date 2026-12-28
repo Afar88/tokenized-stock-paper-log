@@ -75,6 +75,22 @@ def db_stats(db: Path) -> dict | None:
             "unrealized": q("SELECT COALESCE(SUM(unrealized_pnl_usd),0) FROM positions WHERE status='OPEN'")[0],
             "wins": q("SELECT COUNT(*) FROM positions WHERE status!='OPEN' AND realized_pnl_usd>0")[0],
         }
+        cols = {r[1] for r in con.execute("PRAGMA table_info(positions)")}
+        if "strategy" in cols:
+            meta = dict(con.execute("SELECT key, value FROM meta").fetchall())
+            c = q("""SELECT COUNT(*), COALESCE(SUM(funding_accrued_usd),0), COALESCE(SUM(fees_usd),0),
+                     COALESCE(SUM(spot_pnl_usd),0), COALESCE(SUM(perp_pnl_usd),0),
+                     COALESCE(SUM(CASE WHEN status='OPEN' THEN unrealized_pnl_usd + realized_partial_usd
+                                       ELSE realized_pnl_usd END),0),
+                     COALESCE(SUM(CASE WHEN status='OPEN' THEN 1 ELSE 0 END),0),
+                     COALESCE(SUM(CASE WHEN status='OPEN' THEN margin_usd ELSE 0 END),0),
+                     COALESCE(SUM(CASE WHEN status='OPEN' THEN size_usd ELSE 0 END),0),
+                     COALESCE(SUM(CASE WHEN exit_reason LIKE 'ROTATE%' THEN 1 ELSE 0 END),0)
+                     FROM positions WHERE strategy='carry'""")
+            out["carry"] = {"positions": c[0], "funding": c[1], "fees": c[2], "spot": c[3], "perp": c[4], "net": c[5],
+                            "open": c[6], "open_margin": c[7], "open_notional": c[8], "rotations": c[9],
+                            "budget": float(meta.get("carry_budget_usd") or 0), "reserve0": float(meta.get("initial_reserve_usd") or 0),
+                            "started": meta.get("carry_started_at")}
         con.close()
         return out
     except sqlite3.Error as exc:
@@ -97,7 +113,7 @@ def main() -> int:
     per_day = []
     for day, rows in days:
         d = {"day": day, "runs": len(rows), "OK": 0, "NO_DATA": 0, "ERROR": 0, "opened": 0, "closed": 0,
-             "best": None, "best_route": "", "open": "n/a", "pnl": None}
+             "best": None, "best_route": "", "open": "n/a", "pnl": None, "mode": "", "net": None, "apr": ""}
         for r in rows:
             total += 1
             st = col(r, "status").upper() or "?"
@@ -118,6 +134,11 @@ def main() -> int:
                 d["pnl"] = (u or 0) + (rl or 0)
                 d["open"] = col(r, "open positions") or "n/a"
                 last = {"when": f"{day} {col(r, 'time')} UTC", "u": u, "r": rl, "open": d["open"]}
+            if col(r, "mode"):
+                d["mode"] = col(r, "mode")
+            if num(col(r, "net pnl")) is not None:
+                d["net"] = num(col(r, "net pnl"))
+                d["apr"] = col(r, "apr on capital")
         opened += d["opened"]; closed += d["closed"]
         per_day.append(d)
 
@@ -140,7 +161,8 @@ def main() -> int:
             L.append(f"- **Open positions (latest run, {last['when']}):** {last['open']}")
             L.append(f"- **Cumulative paper PnL:** {usd(cum)} (realized {usd(last['r'])}, unrealized {usd(last['u'])})")
         if best[0] is not None:
-            L.append(f"- **Best executable net edge seen:** {pct(best[0])} on {best[1]} ({best[2]}); the bot's entry threshold is +0.15%")
+            L.append(f"- **Best executable net edge seen:** {pct(best[0])} on {best[1]} ({best[2]}); the gap mode's entry threshold "
+                     "is +0.15% (the bot runs in funding-carry mode since 2026-12-28)")
         if db and "error" not in db:
             wr = f"{100*db['wins']/db['closed']:.1f}%" if db["closed"] else "n/a"
             L.append(f"- **Ledger snapshot (`db/paper_trades.db`):** {db['opened_total']} positions ever opened, "
@@ -148,12 +170,33 @@ def main() -> int:
                      f"unrealized {usd(db['unrealized'])}, win rate {wr}")
         elif db:
             L.append(f"- Ledger snapshot could not be read: {db['error']}")
+        car = (db or {}).get("carry")
+        if car and car["positions"]:
+            from datetime import datetime, timezone
+            cap = car["budget"] + car["reserve0"] + car["open_margin"]
+            apr = None
+            if car["started"] and cap > 0:
+                t0 = datetime.fromisoformat(car["started"])
+                t0 = t0 if t0.tzinfo else t0.replace(tzinfo=timezone.utc)
+                cdays = (datetime.now(timezone.utc) - t0).total_seconds() / 86400
+                apr = car["net"] / cap / cdays * 365 * 100 if cdays >= 1 / 24 else None
+            L += ["", "## Funding-carry book (from the ledger snapshot)", "",
+                  f"- **Net:** {usd(car['net'])} = funding {usd(car['funding'])} - fees {usd(car['fees'])} "
+                  f"+ spot PnL {usd(car['spot'])} + short PnL {usd(car['perp'])} (+ trims/re-hedges "
+                  f"{usd(car['net'] - car['funding'] + car['fees'] - car['spot'] - car['perp'])})",
+                  f"- **APR on total capital:** {('n/a' if apr is None else f'{apr:+.2f}%')} on ${cap:,.2f} "
+                  f"(spot budget ${car['budget']:,.0f} + initial reserve ${car['reserve0']:,.0f} + margin on open shorts "
+                  f"${car['open_margin']:,.0f}) since {str(car['started'])[:16]} UTC",
+                  f"- **Positions:** {car['positions']} carry pairs ever opened, {car['open']} open "
+                  f"(${car['open_notional']:,.0f} notional), {car['rotations']} rotations",
+                  "- Fees = HL taker fees + gas; DEX swap fees and price impact are inside the executable spot prices."]
         L += ["", "## Per day", "",
-              "| Day | Runs | OK | NO_DATA | ERROR | Opened | Closed | Best net | Best route | Open at end | PnL at end |",
-              "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: | ---: |"]
+              "| Day | Mode | Runs | OK | NO_DATA | ERROR | Opened | Closed | Best net | Best route | Open at end | PnL at end | Carry net | Carry APR |",
+              "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- | ---: | ---: | ---: | ---: |"]
         for d in reversed(per_day):
-            L.append(f"| [{d['day']}](reports/{d['day']}.md) | {d['runs']} | {d['OK']} | {d['NO_DATA']} | {d['ERROR']} | "
-                     f"{d['opened']} | {d['closed']} | {pct(d['best'])} | {d['best_route'] or 'n/a'} | {d['open']} | {usd(d['pnl'])} |")
+            L.append(f"| [{d['day']}](reports/{d['day']}.md) | {d['mode'] or 'gap'} | {d['runs']} | {d['OK']} | {d['NO_DATA']} | {d['ERROR']} | "
+                     f"{d['opened']} | {d['closed']} | {pct(d['best'])} | {d['best_route'] or 'n/a'} | {d['open']} | {usd(d['pnl'])} | "
+                     f"{usd(d['net'])} | {d['apr'] or 'n/a'} |")
     L += ["", "Latest run in full: [reports/latest.md](reports/latest.md)."]
     (ROOT / "SUMMARY.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"SUMMARY.md: {len(days)} days, {total} runs")

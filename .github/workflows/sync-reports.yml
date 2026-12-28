@@ -3,9 +3,10 @@ name: Sync reports
 # Every hour: copy the paper bot's reports from the public tokenized-stock-scanner
 # repo (branch paper-data, read anonymously), merge each day's file so no row is
 # ever lost, snapshot the SQLite ledger, regenerate SUMMARY.md, and commit if anything changed.
+# Off-minute (:17), a few minutes after the scanner's :07 paper run.
 on:
   schedule:
-    - cron: "7 * * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
 
 permissions:
