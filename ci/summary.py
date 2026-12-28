@@ -127,6 +127,68 @@ def db_stats(db: Path) -> dict | None:
         return {"error": str(exc)}
 
 
+def hip4_section(root: Path) -> list[str]:
+    """'HIP-4 market maker (paper)' section from hip4/db/hip4_paper.sqlite (synced from the scanner's hip4-data branch)."""
+    db = root / "hip4" / "db" / "hip4_paper.sqlite"
+    L = ["## HIP-4 market maker (paper)", ""]
+    if not db.exists():
+        return L + ["No HIP-4 data synced yet (source: branch `hip4-data` of tokenized-stock-scanner).", ""]
+    try:
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        q = lambda s, a=(): con.execute(s, a).fetchone()
+        state = {k: v for k, v in con.execute("SELECT key, value FROM state")}
+        import json as _json
+        cap = float(_json.loads(state.get("capital_usd", "30")))
+        started = _json.loads(state.get("started_at", "null"))
+        runs = con.execute("SELECT ts, status, equity, realized, unrealized, position, market_name, market, quotes_posted, fills "
+                           "FROM runs WHERE status!='RUNNING' ORDER BY ts").fetchall()
+        n_q = q("SELECT COUNT(*) FROM orders")[0]
+        f = q("SELECT COUNT(*), COALESCE(SUM(qty),0), COALESCE(SUM(fee),0), COALESCE(SUM(realized),0) FROM fills")
+        st = q("SELECT COUNT(*), COALESCE(SUM(fee),0), COALESCE(SUM(realized),0) FROM settlements")
+        per_day: dict[str, dict] = {}
+        from datetime import datetime, timezone
+        for ts, status, eq, *_ in runs:
+            d = datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
+            x = per_day.setdefault(d, {"runs": 0, "status": {}, "eq": None})
+            x["runs"] += 1; x["status"][status] = x["status"].get(status, 0) + 1; x["eq"] = eq
+        day_q = {}
+        for d, n in con.execute("SELECT strftime('%Y-%m-%d', r.ts, 'unixepoch'), COUNT(*) FROM orders o JOIN runs r ON r.run_id=o.run_id GROUP BY 1"):
+            day_q[d] = n
+        day_f = {d: (n, fee, real) for d, n, fee, real in con.execute(
+            "SELECT strftime('%Y-%m-%d', ts, 'unixepoch'), COUNT(*), SUM(fee), SUM(realized) FROM fills GROUP BY 1")}
+        day_s = {d: (n, fee, real) for d, n, fee, real in con.execute(
+            "SELECT strftime('%Y-%m-%d', ts, 'unixepoch'), COUNT(*), SUM(fee), SUM(realized) FROM settlements GROUP BY 1")}
+        con.close()
+    except (sqlite3.Error, ValueError) as exc:
+        return L + [f"HIP-4 ledger could not be read: {exc}", ""]
+    if not runs:
+        return L + ["The HIP-4 ledger has no runs yet.", ""]
+    last = runs[-1]
+    eq, real, unreal = last[2], last[3], last[4]
+    by_status: dict[str, int] = {}
+    for r in runs:
+        by_status[r[1]] = by_status.get(r[1], 0) + 1
+    days = sorted(per_day)
+    L += ["Pretend $" + f"{cap:,.0f}" + " quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). "
+          "Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in "
+          "[hip4/reports/latest.md](hip4/reports/latest.md).", "",
+          f"- **Days covered:** {len(days)} ({days[0]} to {days[-1]}); started {str(started)[:16]} UTC",
+          f"- **Runs:** {len(runs)} (" + ", ".join(f"{k} {v}" for k, v in sorted(by_status.items())) + ")",
+          f"- **Quotes posted:** {n_q}; **fills:** {f[0]} ({int(f[1])} shares); **settlements:** {st[0]}",
+          f"- **Fees paid:** ${f[2] + st[1]:,.4f}",
+          f"- **PnL:** realized {usd(real)} (after fees), unrealized {usd(unreal)}",
+          f"- **Equity:** ${eq:,.2f} vs ${cap:,.2f} start ({usd(eq - cap)}, {(eq - cap) / cap * 100:+.2f}%)",
+          f"- **Latest run ({datetime.fromtimestamp(last[0], timezone.utc):%Y-%m-%d %H:%M} UTC):** {last[1]}, market "
+          f"{('#' + str(last[7]) + ' ' + (last[6] or '')) if last[7] else 'none'}, {last[8] or 0} quotes, inventory {last[5] or 'flat'}",
+          "", "| Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |",
+          "| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |"]
+    for d in reversed(days):
+        fn_, ff, fr = day_f.get(d, (0, 0, 0)); sn, sf, sr = day_s.get(d, (0, 0, 0))
+        L.append(f"| [{d}](hip4/reports/{d}.md) | {per_day[d]['runs']} | {day_q.get(d, 0)} | {fn_} | {sn} | "
+                 f"${(ff or 0) + (sf or 0):,.4f} | {usd((fr or 0) + (sr or 0))} | ${per_day[d]['eq']:,.2f} |")
+    return L + [""]
+
+
 def main() -> int:
     rdir = ROOT / "reports"
     days = []
@@ -177,6 +239,7 @@ def main() -> int:
     L = ["# Paper trading summary", "",
          "Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/Afar88/tokenized-stock-scanner) paper bot. "
          "Regenerated on every sync by `ci/summary.py`. All times UTC. Not financial advice.", ""]
+    L += hip4_section(ROOT)
     if not days:
         L.append("No report files yet.")
     else:
