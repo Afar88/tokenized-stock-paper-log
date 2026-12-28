@@ -237,9 +237,10 @@ def main() -> int:
     db = db_stats(ROOT / "db" / "paper_trades.db")
 
     L = ["# Paper trading summary", "",
-         "Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/Afar88/tokenized-stock-scanner) paper bot. "
-         "Regenerated on every sync by `ci/summary.py`. All times UTC. Not financial advice.", ""]
+         "Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/Afar88/tokenized-stock-scanner) repo's "
+         "HIP-4 paper market-maker. Regenerated on every sync by `ci/summary.py`. All times UTC. Not financial advice.", ""]
     L += hip4_section(ROOT)
+    archive_at = len(L)
     if not days:
         L.append("No report files yet.")
     else:
@@ -310,7 +311,13 @@ def main() -> int:
             L.append(f"| [{d['day']}](reports/{d['day']}.md) | {d['mode'] or 'gap'} | {d['runs']} | {d['OK']} | {d['NO_DATA']} | {d['ERROR']} | "
                      f"{d['opened']} | {d['closed']} | {pct(d['best'])} | {d['best_route'] or 'n/a'} | {d['open']} | {usd(d['pnl'])} | "
                      f"{usd(d['net'])} | {d['apr'] or 'n/a'} |")
-    L += ["", "Latest run in full: [reports/latest.md](reports/latest.md)."]
+    L += ["", "Last stock-bot run in full: [reports/latest.md](reports/latest.md)."]
+    # everything after the HIP-4 section is the retired stock bot: keep it as archived history
+    stock = [("#" + ln) if ln.startswith("## ") else ln for ln in L[archive_at:]]
+    L = L[:archive_at] + ["## Archived: tokenized-stock paper bot (retired 2026-12-28)", "",
+                          "No longer synced. The stock bot was retired on 2026-12-28; its code is in the scanner repo's git "
+                          "history and its last state on its `paper-data` branch. The figures below are frozen from "
+                          "`reports/` and `db/paper_trades.db` in this repo.", ""] + stock
     (ROOT / "SUMMARY.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"SUMMARY.md: {len(days)} days, {total} runs")
     return 0
