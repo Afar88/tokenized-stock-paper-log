@@ -1,0 +1,73 @@
+name: Sync reports
+
+# Every hour: copy the paper bot's reports from the public tokenized-stock-scanner
+# repo (branch paper-data, read anonymously), merge each day's file so no row is
+# ever lost, snapshot the SQLite ledger, regenerate SUMMARY.md, and commit if anything changed.
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-reports
+  cancel-in-progress: false
+
+env:
+  SOURCE_REPO: https://github.com/Afar88/tokenized-stock-scanner.git
+  SOURCE_BRANCH: paper-data
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Fetch paper-data from the source repo (anonymous)
+        run: |
+          src="$RUNNER_TEMP/src"; rm -rf "$src"; mkdir -p "$src"
+          git init -q "$RUNNER_TEMP/srcgit"
+          for i in 1 2 3; do
+            if git -C "$RUNNER_TEMP/srcgit" -c credential.helper= fetch -q --depth=1 "$SOURCE_REPO" "$SOURCE_BRANCH"; then break; fi
+            [ "$i" = 3 ] && { echo "::error::could not fetch $SOURCE_BRANCH"; exit 1; }
+            sleep $((i * 10))
+          done
+          git -C "$RUNNER_TEMP/srcgit" archive FETCH_HEAD | tar -x -C "$src"
+          echo "SRC_SHA=$(git -C "$RUNNER_TEMP/srcgit" rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+          ls -la "$src" "$src/reports" || true
+
+      - name: Merge reports, snapshot the DB, rebuild SUMMARY.md
+        run: |
+          python3 ci/merge_reports.py "$RUNNER_TEMP/src/reports" reports
+          if [ -f "$RUNNER_TEMP/src/paper_trades.db" ]; then
+            mkdir -p db && cp "$RUNNER_TEMP/src/paper_trades.db" db/paper_trades.db
+          fi
+          python3 ci/summary.py .
+
+      - name: Commit and push if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A reports db SUMMARY.md
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "sync: reports from paper-data @ ${SRC_SHA:0:7} ($(date -u +%Y-%m-%dT%H:%MZ))"
+          for i in 1 2 3 4; do
+            if git push -q origin HEAD:main; then echo "pushed (attempt $i)"; exit 0; fi
+            echo "push rejected (attempt $i); rebasing on the newer main and re-merging"
+            sleep $((i * 5))
+            git fetch -q origin main
+            git reset -q --hard origin/main
+            python3 ci/merge_reports.py "$RUNNER_TEMP/src/reports" reports
+            [ -f "$RUNNER_TEMP/src/paper_trades.db" ] && mkdir -p db && cp "$RUNNER_TEMP/src/paper_trades.db" db/paper_trades.db
+            python3 ci/summary.py .
+            git add -A reports db SUMMARY.md
+            git diff --cached --quiet && { echo "nothing left to push"; exit 0; }
+            git commit -q -m "sync: reports from paper-data @ ${SRC_SHA:0:7} ($(date -u +%Y-%m-%dT%H:%MZ))"
+          done
+          echo "::error::push failed after 4 attempts"; exit 1
