@@ -19,6 +19,7 @@ concurrency:
 env:
   SOURCE_REPO: https://github.com/Afar88/tokenized-stock-scanner.git
   SOURCE_BRANCH: paper-data
+  HIP4_BRANCH: hip4-data
 
 jobs:
   sync:
@@ -43,19 +44,37 @@ jobs:
           echo "SRC_SHA=$(git -C "$RUNNER_TEMP/srcgit" rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
           ls -la "$src" "$src/reports" || true
 
+      - name: Fetch hip4-data (HIP-4 paper market-maker) from the source repo (anonymous)
+        run: |
+          h="$RUNNER_TEMP/hip4src"; rm -rf "$h"; mkdir -p "$h"
+          git init -q "$RUNNER_TEMP/hip4git"
+          ok=0
+          for i in 1 2 3; do
+            if git -C "$RUNNER_TEMP/hip4git" -c credential.helper= fetch -q --depth=1 "$SOURCE_REPO" "$HIP4_BRANCH"; then ok=1; break; fi
+            sleep $((i * 10))
+          done
+          if [ "$ok" = 1 ]; then
+            git -C "$RUNNER_TEMP/hip4git" archive FETCH_HEAD | tar -x -C "$h"
+            echo "HIP4_SHA=$(git -C "$RUNNER_TEMP/hip4git" rev-parse FETCH_HEAD)" >> "$GITHUB_ENV"
+            ls -la "$h" "$h/reports" || true
+          else
+            echo "::warning::could not fetch $HIP4_BRANCH; HIP-4 section left as is this sync"
+          fi
+
       - name: Merge reports, snapshot the DB, rebuild SUMMARY.md
         run: |
           python3 ci/merge_reports.py "$RUNNER_TEMP/src/reports" reports
           if [ -f "$RUNNER_TEMP/src/paper_trades.db" ]; then
             mkdir -p db && cp "$RUNNER_TEMP/src/paper_trades.db" db/paper_trades.db
           fi
+          bash ci/sync_hip4.sh "$RUNNER_TEMP/hip4src"
           python3 ci/summary.py .
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A reports db SUMMARY.md
+          git add -A reports db hip4 SUMMARY.md
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "sync: reports from paper-data @ ${SRC_SHA:0:7} ($(date -u +%Y-%m-%dT%H:%MZ))"
           for i in 1 2 3 4; do
@@ -66,8 +85,9 @@ jobs:
             git reset -q --hard origin/main
             python3 ci/merge_reports.py "$RUNNER_TEMP/src/reports" reports
             [ -f "$RUNNER_TEMP/src/paper_trades.db" ] && mkdir -p db && cp "$RUNNER_TEMP/src/paper_trades.db" db/paper_trades.db
+            bash ci/sync_hip4.sh "$RUNNER_TEMP/hip4src"
             python3 ci/summary.py .
-            git add -A reports db SUMMARY.md
+            git add -A reports db hip4 SUMMARY.md
             git diff --cached --quiet && { echo "nothing left to push"; exit 0; }
             git commit -q -m "sync: reports from paper-data @ ${SRC_SHA:0:7} ($(date -u +%Y-%m-%dT%H:%MZ))"
           done

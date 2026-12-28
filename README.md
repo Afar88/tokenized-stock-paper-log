@@ -10,6 +10,10 @@ The scanner's paper bot runs every 15 minutes and keeps only its **latest** stat
 - **[reports/](reports/)**: `reports/YYYY-MM-DD.md` has one row per bot run that day (UTC); `reports/latest.md` is the last run in full.
 - **db/paper_trades.db**: the latest snapshot of the bot's SQLite ledger (overwritten each sync). Open it with `sqlite3`, or from the scanner repo run `python3 scanner.py --paper-report --db db/paper_trades.db`.
 
+## HIP-4 market maker (paper)
+
+The scanner repo also runs a paper market-maker for Hyperliquid HIP-4 outcome markets (branch `hip4-data`). Each sync copies it into **[hip4/](hip4/)**: `hip4/reports/YYYY-MM-DD.md` (merged row by row, like the stock reports), `hip4/reports/latest.md`, `hip4/db/hip4_paper.sqlite` (latest ledger) and `hip4/events.jsonl`, via [`ci/sync_hip4.sh`](ci/sync_hip4.sh). SUMMARY.md has a "HIP-4 market maker (paper)" section: days, runs, quotes, fills, fees, PnL and equity vs $30.
+
 ## How the sync works
 
 [`.github/workflows/sync-reports.yml`](.github/workflows/sync-reports.yml) runs **every hour at :07** (`cron: 7 * * * *`) and on demand:
