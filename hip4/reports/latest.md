@@ -1,14 +1,14 @@
 # HIP-4 paper market-maker: latest run
 
-Run 91 at 2026-12-29 13:13 UTC. **Paper only**: public data, no keys, no orders.
+Run 97 at 2026-12-29 14:13 UTC. **Paper only**: public data, no keys, no orders.
 
 - **Status:** OK
 - **Markets worked:** 3 of max 3
 - **Quotes resting:** 4 (4 new, 0 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #91871 25 NO @ 58.0c; #92468 10 YES @ 31.2c
-- **Equity:** $29.41 vs $30.00 start ($-0.59); cash $12.57, inventory $16.84
-- **PnL:** realized $+0.17 (after fees), unrealized $-0.77; fees paid $0.0054
+- **Equity:** $29.18 vs $30.00 start ($-0.82); cash $12.57, inventory $16.61
+- **PnL:** realized $+0.17 (after fees), unrealized $-0.99; fees paid $0.0054
 - **Drawdown guard:** ok
 - **Trading rules:** on; US regular session closed (before the open); next macro release FOMC minutes 2026-12-30 14:00 ET (crypto/index pause ±30/30 min); shock pauses: none
 - **Notes:** #91871 outside US regular hours (before the open): closing quotes only
@@ -17,13 +17,13 @@ Run 91 at 2026-12-29 13:13 UTC. **Paper only**: public data, no keys, no orders.
 
 | Market | State | Fair (band) | Book | Quotes | Position | Cost basis | Buying reserved |
 | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: |
-| #91871 xyz:XYZ100 >= 27911 at 12-29 21:00 UTC (out) | reduce | 38.6c (35.0c-42.2c) | 40.2c / 41.9c | bid 25 @ 34.9c (reduce) | 25 NO @ 58.0c | $14.49 | $0.00 |
-| #92468 BTC >= 49030 at 12-30 06:00 UTC (daily) | reduce | 23.6c (17.1c-31.3c) | 20.1c / 22.0c | ask 10 @ 30.8c (reduce) | 10 YES @ 31.2c | $3.12 | $0.00 |
-| #92470 ETH >= 1577 at 12-30 06:00 UTC (daily) | quote | 21.6c (14.9c-29.7c) | 19.8c / 25.0c | bid 22 @ 14.1c (open), ask 5 @ 29.0c (open) | flat | $0.00 | $6.65 |
+| #91871 xyz:XYZ100 >= 27911 at 12-29 21:00 UTC (out) | reduce | 40.8c (37.9c-43.7c) | 41.1c / 42.1c | bid 25 @ 37.8c (reduce) | 25 NO @ 58.0c | $14.49 | $0.00 |
+| #92468 BTC >= 49030 at 12-30 06:00 UTC (daily) | reduce | 23.0c (16.4c-30.8c) | 19.0c / 21.1c | ask 10 @ 30.3c (reduce) | 10 YES @ 31.2c | $3.12 | $0.00 |
+| #92470 ETH >= 1577 at 12-30 06:00 UTC (daily) | quote | 19.6c (12.8c-28.1c) | 17.3c / 20.8c | bid 26 @ 11.9c (open), ask 5 @ 27.3c (open) | flat | $0.00 | $6.73 |
 
-- **#91871 model:** perp 27860.5, sigma 21.1% (realized 14.9%, book-implied 27.4%, realized weight 0.50), half-width 3.6c (width x1.00), fee x2; `perp:xyz:XYZ100|priceDescription:xyz:XYZ100-USDC perp mark|seconds:60|threshold:27911|time:20261229-2100`
-- **#92468 model:** perp 48305.5, sigma 48.0% (realized 53.3%, book-implied 42.7%, realized weight 0.50), half-width 7.1c (width x1.00), fee x1; `class:priceBinary|underlying:BTC|expiry:20261230-0600|targetPrice:49030|period:1d`
-- **#92470 model:** perp 1548.75, sigma 53.3% (realized 51.2%, book-implied 55.3%, realized weight 0.50), half-width 7.4c (width x1.00), fee x1; `class:priceBinary|underlying:ETH|expiry:20261230-0600|targetPrice:1577|period:1d`
+- **#91871 model:** perp 27876.5, sigma 19.3% (realized 14.9%, book-implied 21.2%, realized weight 0.50), half-width 2.9c (width x1.00), fee x2; `perp:xyz:XYZ100|priceDescription:xyz:XYZ100-USDC perp mark|seconds:60|threshold:27911|time:20261229-2100`
+- **#92468 model:** perp 48318.5, sigma 47.3% (realized 53.1%, book-implied 41.5%, realized weight 0.50), half-width 7.2c (width x1.00), fee x1; `class:priceBinary|underlying:BTC|expiry:20261230-0600|targetPrice:49030|period:1d`
+- **#92470 model:** perp 1549.05, sigma 49.9% (realized 51.1%, book-implied 48.6%, realized weight 0.50), half-width 7.6c (width x1.00), fee x1; `class:priceBinary|underlying:ETH|expiry:20261230-0600|targetPrice:1577|period:1d`
 
 ## Why markets were skipped (this run)
 
@@ -35,7 +35,7 @@ Run 91 at 2026-12-29 13:13 UTC. **Paper only**: public data, no keys, no orders.
 | averaged-price settlement | 36 |
 | type touch | 30 |
 | type range/scalar | 29 |
-| under 6h to expiry | 9 |
+| under 6h to expiry | 11 |
 | type external-feed | 3 |
 
 ## Self-grading
