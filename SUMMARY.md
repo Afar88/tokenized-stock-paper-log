@@ -7,28 +7,28 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
 - **Days covered:** 2 (2026-12-28 to 2026-12-29); started 2026-12-28T23:05 UTC
-- **Runs:** 113 (OK 103, PAUSED 10)
-- **Quotes posted:** 168; **fills:** 13 (109 shares); **settlements:** 0
+- **Runs:** 183 (OK 156, PAUSED 27)
+- **Quotes posted:** 261; **fills:** 13 (109 shares); **settlements:** 0
 - **Fees paid:** $0.0151
-- **PnL:** realized $-2.15 (after fees), unrealized $-4.06
-- **Equity:** $23.79 vs $30.00 start ($-6.21, -20.70%)
-- **Latest run (2026-12-29 16:33 UTC):** PAUSED, market none, 0 quotes, inventory #91995 25 YES @ 12.1c; #92468 10 YES @ 31.2c
+- **PnL:** realized $-2.15 (after fees), unrealized $-2.10
+- **Equity:** $25.76 vs $30.00 start ($-4.24, -14.15%)
+- **Latest run (2026-12-29 18:15 UTC):** OK, market #91995 xyz:GOLD >= 3597.1 at 12-29 22:00 UTC (out); #92468 BTC >= 49030 at 12-30 06:00 UTC (daily); #91911 ETH >= 1520 at 12-29 21:00 UTC (fox 60s VWAP), 0 quotes, inventory #91995 25 YES @ 12.1c; #92468 10 YES @ 31.2c
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-29](hip4/reports/2026-12-29.md) | 105 | 152 | 13 | 0 | $0.0151 | $-2.15 | $23.79 |
+| [2026-12-29](hip4/reports/2026-12-29.md) | 175 | 245 | 13 | 0 | $0.0151 | $-2.15 | $25.76 |
 | [2026-12-28](hip4/reports/2026-12-28.md) | 8 | 16 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
 
 ### Self-grading
 
-- **Fills graded:** 13 of 13 (109 shares); timed markouts ok 37, pending 1, missing 1. Markout = PnL per share vs our fill price, from our side, against the later book mid (share-weighted).
+- **Fills graded:** 13 of 13 (109 shares); timed markouts ok 38, pending 0, missing 1. Markout = PnL per share vs our fill price, from our side, against the later book mid (share-weighted).
 
 | Market type | Side | +10m | +30m | +60m | At settlement |
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | crypto daily | bid | +0.97c (n=1) | -5.06c (n=1) | -9.66c (n=1) | n/a |
 | stock/index binary | ask | +0.74c (n=4) | -2.96c (n=4) | -3.37c (n=4) | n/a |
-| stock/index binary | bid | -3.44c (n=7) | -7.29c (n=8) | -7.84c (n=7) | n/a |
-| **all** |  | -1.07c (n=12) | -5.61c (n=13) | -6.09c (n=12) | n/a |
+| stock/index binary | bid | -3.44c (n=7) | -7.29c (n=8) | -7.74c (n=8) | n/a |
+| **all** |  | -1.07c (n=12) | -5.61c (n=13) | -6.43c (n=13) | n/a |
 
 - **Calibration:** 1 settled markets scored; model Brier 0.0204 vs book Brier 0.0179 (log loss 0.1541 vs 0.1437); lower is better.
 
