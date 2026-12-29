@@ -1,27 +1,27 @@
 # HIP-4 paper market-maker: latest run
 
-Run 550 at 2026-12-29 20:15 UTC. **Paper only**: no wallet, no real orders.
+Run 635 at 2026-12-29 20:45 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** OK
 - **Markets worked:** 2 of max 3
 - **Quotes resting:** 1 (0 new, 1 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #91995 25 YES @ 12.1c; #92468 10 YES @ 31.2c
-- **Equity:** $25.44 vs $30.00 start ($-4.56); cash $21.71, inventory $3.73
-- **PnL:** realized $-2.15 (after fees), unrealized $-2.41; fees paid $0.0151
+- **Equity:** $25.24 vs $30.00 start ($-4.76); cash $21.71, inventory $3.54
+- **PnL:** realized $-2.15 (after fees), unrealized $-2.61; fees paid $0.0151
 - **Drawdown guard:** ok
-- **Trading rules:** on; US regular session open; next macro release FOMC minutes 2026-12-30 14:00 ET (crypto/index pause ±30/30 min); shock pauses: #91900 until 20:25 UTC (HYPE perp moved 1.41% in 10 min (> 1%)); #91903 until 20:25 UTC (HYPE perp moved 1.41% in 10 min (> 1%))
-- **Exit guard:** #92468 exit guard: held ask at 23.4c (wanted 13.6c; headline pause)
-- **Notes:** #91995 empty/one-sided book; marked at cost; #92468 headline tripwire: opening quotes paused until 2026-12-29 21:00 UTC; `Bitcoin retreats toward $48,000 after failing t... - Pluang — The headline indicates Bitcoin is retreating toward a lower price level, suggesting immediate downward momentum.`; #91995 past the quote cutoff; holding to settlement; #87795 headline tripwire: opening quotes paused until 2026-12-29 21:15 UTC; `A 33x Efficiency Gain Without NVIDIA’s CUDA Chokehold: A New ‘GPNPU’ Hybrid AI Chip Cuts Memory Traffic By 99.6% Using OpenCL - Wccftech — The headline announces a potential competitor technology bypassing NVIDIA's CUDA monopoly, which could negatively impact investor sentiment.`; #92468 exit guard: held ask at 23.4c (wanted 13.6c; headline pause)
+- **Trading rules:** on; US regular session open; next macro release FOMC minutes 2026-12-30 14:00 ET (crypto/index pause ±30/30 min); shock pauses: #92468 until 21:11 UTC (book spread 3.5c is 2.4x its recent median)
+- **Exit guard:** #92468 exit guard: held ask at 23.4c (wanted 12.7c; shock breaker pause, headline pause)
+- **Notes:** #91995 empty/one-sided book; marked at cost; #92468 headline tripwire: opening quotes paused until 2026-12-29 21:30 UTC; `U.S. Judge Blocks CFTC Approval Of Stock Perpetuals, Suspending Contracts At Coinbase, Kalshi - Bitcoin Magazine — Regulatory setbacks for crypto exchanges like Coinbase introduce uncertainty and potential negative sentiment for the broader crypto market, including Bitcoin.`; #91995 past the quote cutoff; holding to settlement; #92468 shock breaker until 21:11 UTC (book spread 3.5c is 2.4x its recent median): closing quotes only; #87795 headline tripwire: opening quotes paused until 2026-12-29 21:30 UTC; `Cuba Strikes And China Chip Curbs Rattle Wall Street In Final Trading Days Of 2026: DJIA and Nvidia in Focus - Foreign Policy Journal — New China chip curbs rattle markets and directly impact Nvidia's business prospects.`; #92468 exit guard: held ask at 23.4c (wanted 12.7c; shock breaker pause, headline pause)
 
 ## Markets
 
 | Market | State | Fair (band) | Book | Quotes | Position | Cost basis | Buying reserved |
 | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: |
 | #91995 xyz:GOLD >= 3597.1 at 12-29 22:00 UTC (out) | hold to settlement | n/a | n/a | none | 25 YES @ 12.1c | $3.02 | $0.00 |
-| #92468 BTC >= 49030 at 12-30 06:00 UTC (daily) | reduce | 6.8c (2.4c-15.9c) | 6.2c / 8.0c | ask 10 @ 23.4c (reduce, kept) | 10 YES @ 31.2c | $3.12 | $0.00 |
+| #92468 BTC >= 49030 at 12-30 06:00 UTC (daily) | reduce | 6.1c (2.0c-15.0c) | 3.5c / 6.7c | ask 10 @ 23.4c (reduce, kept) | 10 YES @ 31.2c | $3.12 | $0.00 |
 
-- **#92468 model:** perp 47903.5, sigma 47.1% (realized 46.5%, book-implied 47.7%, realized weight 0.50), half-width 6.8c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:BTC|expiry:20261230-0600|targetPrice:49030|period:1d`
+- **#92468 model:** perp 47960.5, sigma 44.1% (realized 46.5%, book-implied 41.7%, realized weight 0.50), half-width 6.5c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:BTC|expiry:20261230-0600|targetPrice:49030|period:1d`
 
 ## Competition filter (this run)
 
@@ -29,7 +29,7 @@ Not-held markets that passed the other filters, scored on public prints of the l
 
 | Market | Spread | Prints | Known bots | Two-sided makers | Score | Result |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| #87795 xyz:NVDA >= 145 at 01-08 21:00 UTC (skew) | 8.1c | 2 | 0 | 0 | 2.713 | ok |
+| #87795 xyz:NVDA >= 145 at 01-08 21:00 UTC (skew) | 6.3c | 0 | 0 | 0 | 0 | ok |
 
 ## Why markets were skipped (this run)
 
@@ -37,12 +37,12 @@ Not-held markets that passed the other filters, scored on public prints of the l
 | :--- | ---: |
 | type sports | 215 |
 | 24h volume < $500 | 67 |
-| under 6h to expiry | 61 |
+| under 6h to expiry | 58 |
 | type other | 49 |
-| under 1h to expiry | 34 |
+| under 1h to expiry | 32 |
 | type touch | 29 |
 | type range/scalar | 29 |
-| type external-feed | 5 |
+| expired | 9 |
 | headline tripwire | 2 |
 | empty/one-sided book | 1 |
 

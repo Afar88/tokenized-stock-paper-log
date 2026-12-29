@@ -7,16 +7,16 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
 - **Days covered:** 2 (2026-12-28 to 2026-12-29); started 2026-12-28T23:05 UTC
-- **Runs:** 550 (OK 523, PAUSED 27)
+- **Runs:** 635 (OK 608, PAUSED 27)
 - **Quotes posted:** 305; **fills:** 13 (109 shares); **settlements:** 0
 - **Fees paid:** $0.0151
-- **PnL:** realized $-2.15 (after fees), unrealized $-2.41
-- **Equity:** $25.44 vs $30.00 start ($-4.56, -15.20%)
-- **Latest run (2026-12-29 20:15 UTC):** OK, market #91995 xyz:GOLD >= 3597.1 at 12-29 22:00 UTC (out); #92468 BTC >= 49030 at 12-30 06:00 UTC (daily), 0 quotes, inventory #91995 25 YES @ 12.1c; #92468 10 YES @ 31.2c
+- **PnL:** realized $-2.15 (after fees), unrealized $-2.61
+- **Equity:** $25.24 vs $30.00 start ($-4.76, -15.86%)
+- **Latest run (2026-12-29 20:45 UTC):** OK, market #91995 xyz:GOLD >= 3597.1 at 12-29 22:00 UTC (out); #92468 BTC >= 49030 at 12-30 06:00 UTC (daily), 0 quotes, inventory #91995 25 YES @ 12.1c; #92468 10 YES @ 31.2c
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-29](hip4/reports/2026-12-29.md) | 542 | 289 | 13 | 0 | $0.0151 | $-2.15 | $25.44 |
+| [2026-12-29](hip4/reports/2026-12-29.md) | 627 | 289 | 13 | 0 | $0.0151 | $-2.15 | $25.24 |
 | [2026-12-28](hip4/reports/2026-12-28.md) | 8 | 16 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
 
 ### Self-grading
