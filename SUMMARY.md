@@ -6,17 +6,18 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
-- **Days covered:** 1 (2026-12-28 to 2026-12-28); started 2026-12-28T23:05 UTC
-- **Runs:** 4 (OK 4)
-- **Quotes posted:** 8; **fills:** 0 (0 shares); **settlements:** 0
+- **Days covered:** 2 (2026-12-28 to 2026-12-29); started 2026-12-28T23:05 UTC
+- **Runs:** 10 (OK 10)
+- **Quotes posted:** 20; **fills:** 0 (0 shares); **settlements:** 0
 - **Fees paid:** $0.0000
 - **PnL:** realized $+0.00 (after fees), unrealized $+0.00
 - **Equity:** $30.00 vs $30.00 start ($+0.00, +0.00%)
-- **Latest run (2026-12-28 23:13 UTC):** OK, market #90905 SOL >= 59.1 at 12-29 06:00 UTC (daily), 2 quotes, inventory flat
+- **Latest run (2026-12-29 00:13 UTC):** OK, market #91934 BTC >= 49000 at 12-29 21:00 UTC (out), 2 quotes, inventory flat
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-28](hip4/reports/2026-12-28.md) | 4 | 8 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
+| [2026-12-29](hip4/reports/2026-12-29.md) | 2 | 4 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
+| [2026-12-28](hip4/reports/2026-12-28.md) | 8 | 16 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
 
 ## Archived: tokenized-stock paper bot (retired 2026-12-28)
 
@@ -36,7 +37,7 @@ No longer synced. The stock bot was retired on 2026-12-28; its code is in the sc
 ### Maker book (from the ledger snapshot)
 
 - **Realized net:** $+0.00 = short PnL $+0.00 + token PnL $+0.00 - fees $+0.00 - gas $+0.00 + funding $+0.00 (no round trips yet)
-- **Realized APR on capital:** n/a on $7,500 since 2026-12-28T22:30 UTC (open inventory is in `reports/latest.md`)
+- **Realized APR on capital:** +0.00% on $7,500 since 2026-12-28T22:30 UTC (open inventory is in `reports/latest.md`)
 - **Quotes:** asks filled 0/0, closing bids filled 0/0; 0 round trips, 0 open, 0 taker entries; average adverse selection n/a (fair at hedge vs our ask)
 - Paper fills are conservative (HL 1m candles must trade through a quote by a tick before the next run; hedge at the next run's executable quote). A real maker bot re-quotes within seconds.
 
