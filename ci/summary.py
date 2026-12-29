@@ -127,6 +127,63 @@ def db_stats(db: Path) -> dict | None:
         return {"error": str(exc)}
 
 
+GRADE_TYPES = {"crypto_daily": "crypto daily", "crypto_binary": "crypto binary", "stock_index": "stock/index binary"}
+
+
+def hip4_grading(con, state: dict) -> list[str]:
+    """'Self-grading' lines from the HIP-4 ledger's grading tables (schema v3+); a note when they are not there yet."""
+    import json as _json
+    tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+    L = ["", "### Self-grading", ""]
+    if not {"fill_grades", "markouts", "calibration"} <= tables:
+        return L + ["Not in this ledger snapshot yet (grading tables arrive with schema v3)."]
+    c = lambda x: "n/a" if x is None else f"{x*100:+.2f}c"
+    nf = con.execute("SELECT COUNT(*), COALESCE(SUM(qty),0) FROM fill_grades").fetchone()
+    st = dict(con.execute("SELECT status, COUNT(*) FROM markouts WHERE horizon!='settle' GROUP BY status").fetchall())
+    g = con.execute("SELECT COUNT(DISTINCT fill_id) FROM markouts WHERE horizon!='settle' AND status='ok'").fetchone()[0]
+    L.append(f"- **Fills graded:** {g} of {nf[0]} ({int(nf[1])} shares); timed markouts ok {st.get('ok', 0)}, "
+             f"pending {st.get('pending', 0)}, missing {st.get('missing', 0)}. Markout = PnL per share vs our fill price, "
+             "from our side, against the later book mid (share-weighted).")
+    rows = con.execute("SELECT g.market_type, g.side, m.horizon, SUM(m.markout*g.qty)/SUM(g.qty), COUNT(*) FROM markouts m "
+                       "JOIN fill_grades g ON g.fill_id=m.fill_id WHERE m.status='ok' GROUP BY 1, 2, 3").fetchall()
+    if rows:
+        agg: dict = {}
+        for mt, side, h, a, n in rows:
+            agg.setdefault((mt, side), {})[h] = (a, n)
+        for h, a, n in con.execute("SELECT m.horizon, SUM(m.markout*g.qty)/SUM(g.qty), COUNT(*) FROM markouts m JOIN fill_grades g "
+                                   "ON g.fill_id=m.fill_id WHERE m.status='ok' GROUP BY 1"):
+            agg.setdefault(("all", "all"), {})[h] = (a, n)
+        hs = ["10m", "30m", "60m", "settle"]
+        L += ["", "| Market type | Side | +10m | +30m | +60m | At settlement |", "| :--- | :--- | ---: | ---: | ---: | ---: |"]
+        for (mt, side), d in sorted(agg.items(), key=lambda kv: (kv[0][0] == "all", kv[0])):
+            L.append(f"| {'**all**' if mt == 'all' else GRADE_TYPES.get(mt, mt)} | {'' if side == 'all' else side} | "
+                     + " | ".join(f"{c(d[h][0])} (n={d[h][1]})" if h in d else "n/a" for h in hs) + " |")
+    cal = con.execute("SELECT market_type, COUNT(*), AVG(brier_model), AVG(brier_book), AVG(ll_model), AVG(ll_book) "
+                      "FROM calibration GROUP BY 1").fetchall()
+    f4 = lambda x: "n/a" if x is None else f"{x:.4f}"
+    if cal:
+        tot = con.execute("SELECT COUNT(*), AVG(brier_model), AVG(brier_book), AVG(ll_model), AVG(ll_book) FROM calibration").fetchone()
+        L += ["", f"- **Calibration:** {tot[0]} settled markets scored; model Brier {f4(tot[1])} vs book Brier {f4(tot[2])} "
+                  f"(log loss {f4(tot[3])} vs {f4(tot[4])}); lower is better.", "",
+              "| Market type | Settled | Model Brier | Book Brier | Model log loss | Book log loss |",
+              "| :--- | ---: | ---: | ---: | ---: | ---: |"]
+        L += [f"| {GRADE_TYPES.get(mt, mt)} | {n} | {f4(a)} | {f4(b)} | {f4(x)} | {f4(y)} |" for mt, n, a, b, x, y in cal]
+    else:
+        L += ["", "- **Calibration:** no settled market scored yet."]
+    try:
+        lrn = _json.loads(state.get("learning", "{}")) or {}
+    except ValueError:
+        lrn = {}
+    wm, vw = lrn.get("width_mult") or {}, lrn.get("vol_w") or {}
+    L.append("")
+    L.append("- **Auto-tuning (gated):** " + "; ".join(
+        f"{GRADE_TYPES[t]} width x{wm.get(t, 1.0):.2f}, realized-vol weight {vw.get(t, 0.5):.2f}" for t in GRADE_TYPES))
+    if "tuning_changes" in tables:
+        ch = con.execute("SELECT day, market_type, param, old, new, reason FROM tuning_changes ORDER BY id DESC LIMIT 5").fetchall()
+        L += [f"  - {d} {GRADE_TYPES.get(mt, mt)} {p} {o:g} -> {n:g}: {why}" for d, mt, p, o, n, why in ch] or ["  - no tuning changes yet"]
+    return L
+
+
 def hip4_section(root: Path) -> list[str]:
     """'HIP-4 market maker (paper)' section from hip4/db/hip4_paper.sqlite (synced from the scanner's hip4-data branch)."""
     db = root / "hip4" / "db" / "hip4_paper.sqlite"
@@ -158,6 +215,10 @@ def hip4_section(root: Path) -> list[str]:
             "SELECT strftime('%Y-%m-%d', ts, 'unixepoch'), COUNT(*), SUM(fee), SUM(realized) FROM fills GROUP BY 1")}
         day_s = {d: (n, fee, real) for d, n, fee, real in con.execute(
             "SELECT strftime('%Y-%m-%d', ts, 'unixepoch'), COUNT(*), SUM(fee), SUM(realized) FROM settlements GROUP BY 1")}
+        try:
+            grading = hip4_grading(con, state)
+        except sqlite3.Error as exc:
+            grading = ["", "### Self-grading", "", f"Grading tables could not be read: {exc}"]
         con.close()
     except (sqlite3.Error, ValueError) as exc:
         return L + [f"HIP-4 ledger could not be read: {exc}", ""]
@@ -186,7 +247,7 @@ def hip4_section(root: Path) -> list[str]:
         fn_, ff, fr = day_f.get(d, (0, 0, 0)); sn, sf, sr = day_s.get(d, (0, 0, 0))
         L.append(f"| [{d}](hip4/reports/{d}.md) | {per_day[d]['runs']} | {day_q.get(d, 0)} | {fn_} | {sn} | "
                  f"${(ff or 0) + (sf or 0):,.4f} | {usd((fr or 0) + (sr or 0))} | ${per_day[d]['eq']:,.2f} |")
-    return L + [""]
+    return L + grading + [""]
 
 
 def main() -> int:
