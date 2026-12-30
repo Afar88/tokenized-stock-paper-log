@@ -7,16 +7,16 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
 - **Days covered:** 3 (2026-12-28 to 2026-12-30); started 2026-12-28T23:05 UTC
-- **Runs:** 2310 (NO_MARKET 36, OK 2170, PAUSED 104)
+- **Runs:** 2322 (NO_MARKET 36, OK 2170, PAUSED 116)
 - **Quotes posted:** 3728; **fills:** 17 (125 shares); **settlements:** 2
 - **Fees paid:** $0.0153
-- **PnL:** realized $-8.24 (after fees), unrealized $+5.55
-- **Equity:** $27.32 vs $30.00 start ($-2.68, -8.94%)
-- **Latest run (2026-12-30 21:12 UTC):** PAUSED, market none, 0 quotes, inventory #93944 7 NO @ 45.0c; #93951 7 NO @ 44.3c
+- **PnL:** realized $-8.24 (after fees), unrealized $-1.55
+- **Equity:** $20.22 vs $30.00 start ($-9.78, -32.60%)
+- **Latest run (2026-12-30 22:12 UTC):** PAUSED, market none, 0 quotes, inventory #93944 7 NO @ 45.0c; #93951 7 NO @ 44.3c
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-30](hip4/reports/2026-12-30.md) | 1313 | 3019 | 4 | 1 | $0.0002 | $-3.06 | $27.32 |
+| [2026-12-30](hip4/reports/2026-12-30.md) | 1325 | 3019 | 4 | 1 | $0.0002 | $-3.06 | $20.22 |
 | [2026-12-29](hip4/reports/2026-12-29.md) | 989 | 693 | 13 | 1 | $0.0151 | $-5.17 | $21.99 |
 | [2026-12-28](hip4/reports/2026-12-28.md) | 8 | 16 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
 
@@ -32,11 +32,11 @@ Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no 
 | stock/index binary | bid | -3.44c (n=7) | -7.29c (n=8) | -7.74c (n=8) | -34.12c (n=8) |
 | **all** |  | -1.38c (n=14) | -5.35c (n=17) | -6.04c (n=17) | -7.59c (n=13) |
 
-- **Calibration:** 34 settled markets scored; model Brier 0.1117 vs book Brier 0.1092 (log loss 0.3618 vs 0.3673); lower is better.
+- **Calibration:** 36 settled markets scored; model Brier 0.1101 vs book Brier 0.1075 (log loss 0.3604 vs 0.3653); lower is better.
 
 | Market type | Settled | Model Brier | Book Brier | Model log loss | Book log loss |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| crypto binary | 10 | 0.1083 | 0.0878 | 0.3478 | 0.3258 |
+| crypto binary | 12 | 0.1039 | 0.0864 | 0.3461 | 0.3266 |
 | crypto daily | 5 | 0.1582 | 0.1569 | 0.4718 | 0.4732 |
 | crypto_fox_vwap | 17 | 0.0941 | 0.1028 | 0.3222 | 0.3493 |
 | stock/index binary | 2 | 0.1623 | 0.1512 | 0.4926 | 0.4634 |

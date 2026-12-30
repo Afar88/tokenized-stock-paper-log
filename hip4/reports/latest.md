@@ -1,14 +1,14 @@
 # HIP-4 paper market-maker: latest run
 
-Run 2310 at 2026-12-30 21:12 UTC. **Paper only**: no wallet, no real orders.
+Run 2322 at 2026-12-30 22:12 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** PAUSED
 - **Markets worked:** 0 of max 8
 - **Quotes resting:** 0 (0 new, 0 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #93944 7 NO @ 45.0c; #93951 7 NO @ 44.3c
-- **Equity:** $27.32 vs $30.00 start ($-2.68); cash $15.51, inventory $11.81
-- **PnL:** realized $-8.24 (after fees), unrealized $+5.55; fees paid $0.0153
+- **Equity:** $20.22 vs $30.00 start ($-9.78); cash $15.51, inventory $4.71
+- **PnL:** realized $-8.24 (after fees), unrealized $-1.55; fees paid $0.0153
 - **Drawdown guard:** paused
 - **Trading rules:** on; US regular session closed (after the close); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
 - **Headlines:** 0 checked, 0 flagged, pauses active: none
@@ -18,12 +18,12 @@ Run 2310 at 2026-12-30 21:12 UTC. **Paper only**: no wallet, no real orders.
 
 | Reason | Markets |
 | :--- | ---: |
-| type sports | 202 |
-| 24h volume < $200 | 147 |
+| type sports | 201 |
+| 24h volume < $200 | 138 |
 | type other | 49 |
 | type range/scalar | 29 |
 | type touch | 27 |
-| under 6h to expiry | 20 |
+| under 6h to expiry | 9 |
 | under 1h to expiry | 5 |
 | type external-feed | 3 |
 
@@ -39,29 +39,29 @@ Run 2310 at 2026-12-30 21:12 UTC. **Paper only**: no wallet, no real orders.
 | stock/index binary | bid (bought YES) | -3.44c (n=7) | -7.29c (n=8) | -7.74c (n=8) | -34.12c (n=8) |
 | **all** |  | -1.38c (n=14) | -5.35c (n=17) | -6.04c (n=17) | -7.59c (n=13) |
 
-- **Calibration:** 34 settled markets scored (model fair and book mid from our last snapshot before expiry); 6 priced markets not settled/scored yet. Lower is better.
+- **Calibration:** 36 settled markets scored (model fair and book mid from our last snapshot before expiry); 4 priced markets not settled/scored yet. Lower is better.
 
 | Market type | Settled | Model Brier | Book Brier | Model log loss | Book log loss | Avg hours before expiry |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| crypto binary | 10 | 0.1083 | 0.0878 | 0.3478 | 0.3258 | 10.9 |
+| crypto binary | 12 | 0.1039 | 0.0864 | 0.3461 | 0.3266 | 11.0 |
 | crypto daily | 5 | 0.1582 | 0.1569 | 0.4718 | 0.4732 | 6.9 |
 | crypto daily (fox VWAP) | 17 | 0.0941 | 0.1028 | 0.3222 | 0.3493 | 5.7 |
 | stock/index binary | 2 | 0.1623 | 0.1512 | 0.4926 | 0.4634 | 6.5 |
-| **all** | 34 | 0.1117 | 0.1092 | 0.3618 | 0.3673 | |
+| **all** | 36 | 0.1101 | 0.1075 | 0.3604 | 0.3653 | |
 
 - **Trend-tilt A/B test:** on. Group B moves S by 0.5 x the perp's last 30-min return (fair change capped at 3c); group A gets no tilt. Groups are fixed per market by a hash of the outcome id; fills and markets from before the test are not counted.
 
 | Group | Fills (shares) | Avg +30m markout | Settled markets | Model Brier | Book Brier |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | A control | 0 (0) | n/a (n=0) | 11 | 0.1825 | 0.1742 |
-| B trend tilt | 4 (16) | -3.54c (n=4) | 11 | 0.0393 | 0.0500 |
+| B trend tilt | 4 (16) | -3.54c (n=4) | 13 | 0.0459 | 0.0546 |
 
 - **Auto-tuning:** on, gated. Width needs 30 graded fills per type (range 0.8-2, <= 0.1/day); vol blend needs 20 settlements per type (range 0.3-0.7, <= 0.05/day).
 
 | Market type | Width x | Realized-vol weight | Graded fills (gate) | Avg +30m markout | Settlements (gate) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | crypto daily | 1.00 | 0.50 | 5/30 | -4.12c | 4/20 |
-| crypto binary | 1.00 | 0.50 | 0/30 | n/a | 8/20 |
+| crypto binary | 1.00 | 0.50 | 0/30 | n/a | 10/20 |
 | stock/index binary | 1.00 | 0.50 | 12/30 | -5.67c | 2/20 |
 | crypto daily (fox VWAP) | 1.00 | 0.50 | 0/30 | n/a | 17/20 |
 
