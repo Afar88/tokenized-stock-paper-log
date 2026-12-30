@@ -1,14 +1,14 @@
 # HIP-4 paper market-maker: latest run
 
-Run 2250 at 2026-12-30 16:12 UTC. **Paper only**: no wallet, no real orders.
+Run 2262 at 2026-12-30 17:12 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** PAUSED
 - **Markets worked:** 0 of max 8
 - **Quotes resting:** 0 (0 new, 0 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #93944 7 NO @ 45.0c; #93951 7 NO @ 44.3c
-- **Equity:** $22.95 vs $30.00 start ($-7.05); cash $15.51, inventory $7.44
-- **PnL:** realized $-8.24 (after fees), unrealized $+1.19; fees paid $0.0153
+- **Equity:** $23.81 vs $30.00 start ($-6.19); cash $15.51, inventory $8.30
+- **PnL:** realized $-8.24 (after fees), unrealized $+2.05; fees paid $0.0153
 - **Drawdown guard:** paused
 - **Trading rules:** on; US regular session open; next macro release FOMC minutes 2026-12-30 14:00 ET (crypto/index pause ±30/30 min); shock pauses: none
 - **Headlines:** 0 checked, 0 flagged, pauses active: none
@@ -19,7 +19,7 @@ Run 2250 at 2026-12-30 16:12 UTC. **Paper only**: no wallet, no real orders.
 | Reason | Markets |
 | :--- | ---: |
 | type sports | 190 |
-| under 6h to expiry | 84 |
+| under 6h to expiry | 92 |
 | 24h volume < $200 | 79 |
 | type other | 45 |
 | type range/scalar | 29 |
