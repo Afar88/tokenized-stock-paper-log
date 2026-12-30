@@ -1,27 +1,27 @@
 # HIP-4 paper market-maker: latest run
 
-Run 1110 at 2026-12-30 01:43 UTC. **Paper only**: no wallet, no real orders.
+Run 1118 at 2026-12-30 02:13 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** OK
 - **Markets worked:** 1 of max 8
 - **Quotes resting:** 1 (0 new, 1 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #92468 10 YES @ 31.2c
-- **Equity:** $22.22 vs $30.00 start ($-7.78); cash $21.71, inventory $0.51
-- **PnL:** realized $-5.17 (after fees), unrealized $-2.61; fees paid $0.0151
+- **Equity:** $24.83 vs $30.00 start ($-5.17); cash $21.71, inventory $3.12
+- **PnL:** realized $-5.17 (after fees), unrealized $+0.00; fees paid $0.0151
 - **Drawdown guard:** ok
-- **Trading rules:** on; US regular session closed (after the close); next macro release FOMC minutes 2026-12-30 14:00 ET (crypto/index pause ±30/30 min); shock pauses: #92468 until 01:55 UTC (book spread 2.0c is 2.1x its recent median)
-- **Exit guard:** #92468 exit guard: held ask at 20.7c (wanted 12.5c; shock breaker pause)
-- **Headlines:** 5 checked, 0 flagged, pauses active: none
-- **Notes:** #92468 shock breaker until 01:55 UTC (book spread 2.0c is 2.1x its recent median): closing quotes only; #92468 exit guard: held ask at 20.7c (wanted 12.5c; shock breaker pause)
+- **Trading rules:** on; US regular session closed (after the close); next macro release FOMC minutes 2026-12-30 14:00 ET (crypto/index pause ±30/30 min); shock pauses: #92468 until 02:27 UTC (book spread 2.8c is 2.8x its recent median)
+- **Exit guard:** #92468 exit guard: held ask at 20.7c (wanted 4.8c; shock breaker pause)
+- **Headlines:** 2 checked, 0 flagged, pauses active: none
+- **Notes:** #92468 empty/one-sided book; marked at cost; #92468 shock breaker until 02:27 UTC (book spread 2.8c is 2.8x its recent median): closing quotes only; #92468 empty/one-sided book: no opening quotes or top-ups, reduce only; we leave it once flat; #92468 exit guard: held ask at 20.7c (wanted 4.8c; shock breaker pause)
 
 ## Markets
 
 | Market | State | Fair (band) | Book | Quotes | Position | Cost basis | Buying reserved | Inventory skew | Trend A/B |
 | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| #92468 BTC >= 49030 at 12-30 06:00 UTC (daily) | reduce | 8.2c (4.5c-16.9c) | 3.7c / 6.6c | ask 10 @ 20.7c (reduce, kept) | 10 YES @ 31.2c | $3.12 | $0.00 | -1.92c (holding YES) | B tilt +3.00c (perp +0.60%) |
+| #92468 BTC >= 49030 at 12-30 06:00 UTC (daily) | reduce only (bad book) | 1.6c (0.0c-8.6c) | 0.3c / 1.7c | ask 10 @ 20.7c (reduce, kept) | 10 YES @ 31.2c | $3.12 | $0.00 | -1.41c (holding YES) | B tilt -0.88c (perp -0.33%) |
 
-- **#92468 model:** perp 48330.5, sigma 40.2% (realized 40.3%, book-implied 40.0%, realized weight 0.50), half-width 6.2c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:BTC|expiry:20261230-0600|targetPrice:49030|period:1d`
+- **#92468 model:** perp 48164.5, sigma 44.0% (realized 40.2%, book-implied 47.8%, realized weight 0.50), half-width 4.5c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:BTC|expiry:20261230-0600|targetPrice:49030|period:1d`
 
 ## Competition filter (this run)
 
@@ -29,32 +29,33 @@ Not-held markets that passed the other filters, scored on public prints of the l
 
 | Market | Spread | Prints | Known bots | Two-sided makers | Score | Result |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| #87795 xyz:NVDA >= 145 at 01-08 21:00 UTC (skew) | 8.8c | 0 | 0 | 0 | 0 | ok |
-| #87794 xyz:NVDA >= 140 at 01-08 21:00 UTC (skew) | 9.1c | 0 | 0 | 0 | 0 | ok |
-| #91885 xyz:SP500 >= 7420 at 01-04 21:00 UTC (skew) | 4.8c | 0 | 0 | 0 | 0 | ok |
-| #87802 xyz:DRAM >= 38 at 01-08 21:00 UTC (skew) | 5.2c | 0 | 0 | 0 | 0 | ok |
-| #93385 HYPE >= 66 at 12-30 21:00 UTC (out) | 2.3c | 16 | 1 | 2 | 0.414 | competition: 2+ known-bot/two-sided makers |
-| #93441 BTC >= 47500 at 12-30 21:00 UTC (out) | 1.1c | 20 | 1 | 1 | 0.282 | competition: spread under 2c |
-| #93442 BTC >= 48000 at 12-30 21:00 UTC (out) | 1.1c | 20 | 0 | 1 | 0.278 | competition: spread under 2c |
-| #93443 BTC >= 48500 at 12-30 21:00 UTC (out) | 1.0c | 20 | 1 | 1 | 0.214 | competition: spread under 2c |
-| #93384 HYPE >= 65 at 12-30 21:00 UTC (out) | 1.9c | 20 | 1 | 2 | 0.209 | competition: spread under 2c |
-| #93382 HYPE >= 64 at 12-30 21:00 UTC (out) | 0.7c | 20 | 1 | 1 | 0.111 | competition: spread under 2c |
+| #87795 xyz:NVDA >= 145 at 01-08 21:00 UTC (skew) | 8.5c | 0 | 0 | 0 | 0 | ok |
+| #87794 xyz:NVDA >= 140 at 01-08 21:00 UTC (skew) | 8.7c | 0 | 0 | 0 | 0 | ok |
+| #91885 xyz:SP500 >= 7420 at 01-04 21:00 UTC (skew) | 4.9c | 0 | 0 | 0 | 0 | ok |
+| #87802 xyz:DRAM >= 38 at 01-08 21:00 UTC (skew) | 5.1c | 0 | 0 | 0 | 0 | ok |
+| #93382 HYPE >= 64 at 12-30 21:00 UTC (out) | 2.0c | 20 | 0 | 1 | 0.374 | competition: spread under 2c |
+| #93385 HYPE >= 66 at 12-30 21:00 UTC (out) | 2.0c | 16 | 1 | 2 | 0.365 | competition: 2+ known-bot/two-sided makers |
+| #93442 BTC >= 48000 at 12-30 21:00 UTC (out) | 1.2c | 20 | 0 | 1 | 0.299 | competition: spread under 2c |
+| #93443 BTC >= 48500 at 12-30 21:00 UTC (out) | 1.1c | 20 | 1 | 1 | 0.249 | competition: spread under 2c |
+| #93444 BTC >= 49000 at 12-30 21:00 UTC (out) | 1.2c | 20 | 1 | 2 | 0.224 | competition: spread under 2c |
+| #93384 HYPE >= 65 at 12-30 21:00 UTC (out) | 1.9c | 20 | 1 | 2 | 0.211 | competition: spread under 2c |
 
 ## Why markets were skipped (this run)
 
 | Reason | Markets |
 | :--- | ---: |
 | type sports | 202 |
-| 24h volume < $200 | 120 |
+| 24h volume < $200 | 117 |
 | type other | 45 |
 | type touch | 29 |
 | type range/scalar | 29 |
 | same-day stock/index/commodity strike | 26 |
-| under 6h to expiry | 13 |
+| under 6h to expiry | 18 |
 | crypto market not daily | 7 |
-| empty/one-sided book | 6 |
+| empty/one-sided book | 5 |
 | competition: spread under 2c | 5 |
 | competition: 2+ known-bot/two-sided makers | 1 |
+| held market: empty/one-sided book (reduce only) | 1 |
 | US hours: after the close | 4 |
 
 ## Self-grading
