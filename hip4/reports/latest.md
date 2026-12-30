@@ -1,29 +1,28 @@
 # HIP-4 paper market-maker: latest run
 
-Run 1609 at 2026-12-30 10:11 UTC. **Paper only**: no wallet, no real orders.
+Run 1723 at 2026-12-30 11:11 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** OK
-- **Markets worked:** 3 of max 8
-- **Quotes resting:** 6 (4 new, 2 kept from earlier runs)
+- **Markets worked:** 2 of max 8
+- **Quotes resting:** 4 (4 new, 0 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** flat
 - **Equity:** $21.76 vs $30.00 start ($-8.24); cash $21.76, inventory $0.00
 - **PnL:** realized $-8.24 (after fees), unrealized $+0.00; fees paid $0.0153
 - **Drawdown guard:** ok
-- **Trading rules:** on; US regular session closed (before the open); next macro release FOMC minutes 2026-12-30 14:00 ET (crypto/index pause ±30/30 min); shock pauses: #93951 until 10:27 UTC (book spread 11.5c is 3.4x its recent median)
-- **Headlines:** 4 checked, 0 flagged, pauses active: none
+- **Trading rules:** on; US regular session closed (before the open); next macro release FOMC minutes 2026-12-30 14:00 ET (crypto/index pause ±30/30 min); shock pauses: #93442 until 11:22 UTC (book spread 6.8c is 2.2x its recent median)
+- **Headlines:** 4 checked, 0 flagged, pauses active: SOL until 12:07 UTC
+- **Notes:** #93951 headline tripwire: opening quotes paused until 2026-12-30 12:07 UTC; `21shares will close Ether, Solana and Dogecoin ETFs, 21shares says - Traders Union — The closure of 21shares Ether, Solana and Dogecoin ETFs is a negative structural development for institutional access.`
 
 ## Markets
 
 | Market | State | Fair (band) | Book | Quotes | Position | Cost basis | Buying reserved | Inventory skew | Trend A/B |
 | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| #93393 HYPE >= 63 at 12-30 21:00 UTC (fox 60s VWAP) | quote | 84.3c (74.5c-91.1c) | 81.5c / 83.6c | bid 4 @ 75.9c (open), ask 41 @ 92.6c (open) | flat | $0.00 | $6.07 | 0 | A control (perp +0.25%) |
-| #93366 HYPE >= 66 at 12-30 21:00 UTC (fox 60s VWAP) | quote | 20.5c (13.8c-28.8c) | 21.0c / 24.1c | bid 23 @ 13.5c (open, kept), ask 5 @ 28.5c (open, kept) | flat | $0.00 | $6.68 | 0 | A control (perp +0.25%) |
-| #93384 HYPE >= 65 at 12-30 21:00 UTC (out) | quote | 43.1c (40.5c-45.6c) | 41.2c / 43.4c | bid 8 @ 40.5c (open), ask 6 @ 45.7c (open) | flat | $0.00 | $6.50 | 0 | B tilt +1.91c (perp +0.25%) |
+| #93393 HYPE >= 63 at 12-30 21:00 UTC (fox 60s VWAP) | quote | 84.3c (74.6c-91.2c) | 81.9c / 85.5c | bid 4 @ 76.0c (open), ask 42 @ 92.7c (open) | flat | $0.00 | $6.11 | 0 | A control (perp +0.06%) |
+| #93366 HYPE >= 66 at 12-30 21:00 UTC (fox 60s VWAP) | quote | 20.8c (14.1c-29.0c) | 19.8c / 23.1c | bid 23 @ 13.3c (open), ask 5 @ 28.3c (open) | flat | $0.00 | $6.64 | 0 | A control (perp +0.06%) |
 
-- **#93393 model:** perp 64.6535, sigma 72.5% (realized 60.1%, book-implied 84.9%, realized weight 0.50), half-width 8.3c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL HYPE perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +5.3 bp (200 prints), 60s averaging in the variance; competition score 2.126 (0 bot/two-sided makers); `perp:HYPE|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=HYPE|seconds:60|threshold:63|time:20261230-2100`
-- **#93366 model:** perp 64.6535, sigma 72.5% (realized 60.1%, book-implied 84.9%, realized weight 0.50), half-width 7.5c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL HYPE perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +5.3 bp (200 prints), 60s averaging in the variance; competition score 2.033 (0 bot/two-sided makers); `perp:HYPE|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=HYPE|seconds:60|threshold:66|time:20261230-2100`
-- **#93384 model:** perp 64.6535, sigma 72.5% (realized 60.1%, book-implied 84.9%, realized weight 0.50), half-width 2.5c (width x1.00), fee x2; type crypto binary; competition score 0.48 (1 bot/two-sided makers); `perp:HYPE|priceDescription:HYPE-USDC perp mark|seconds:60|threshold:65|time:20261230-2100`
+- **#93393 model:** perp 64.6635, sigma 76.4% (realized 60.1%, book-implied 92.7%, realized weight 0.50), half-width 8.3c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL HYPE perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +1.5 bp (61 prints), 60s averaging in the variance; competition score 3.587 (0 bot/two-sided makers); `perp:HYPE|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=HYPE|seconds:60|threshold:63|time:20261230-2100`
+- **#93366 model:** perp 64.6635, sigma 76.4% (realized 60.1%, book-implied 92.7%, realized weight 0.50), half-width 7.5c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL HYPE perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +1.5 bp (61 prints), 60s averaging in the variance; competition score 2.159 (0 bot/two-sided makers); `perp:HYPE|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=HYPE|seconds:60|threshold:66|time:20261230-2100`
 
 ## Competition filter (this run)
 
@@ -31,20 +30,20 @@ Not-held markets that passed the other filters, scored on public prints of the l
 
 | Market | Spread | Prints | Known bots | Two-sided makers | Score | Result |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| #93393 HYPE >= 63 at 12-30 21:00 UTC (fox 60s VWAP) | 2.1c | 30 | 0 | 0 | 2.126 | ok |
-| #93366 HYPE >= 66 at 12-30 21:00 UTC (fox 60s VWAP) | 3.0c | 10 | 0 | 0 | 2.033 | ok |
-| #93951 SOL >= 60.162 at 12-31 06:00 UTC (daily) | 5.2c | 18 | 0 | 1 | 1.496 | ok |
-| #93384 HYPE >= 65 at 12-30 21:00 UTC (out) | 2.2c | 20 | 1 | 0 | 0.48 | ok |
-| #93440 BTC >= 47000 at 12-30 21:00 UTC (out) | 26.0c | 0 | 0 | 0 | 0 | ok |
-| #87794 xyz:NVDA >= 140 at 01-08 21:00 UTC (skew) | 9.1c | 0 | 0 | 0 | 0 | ok |
-| #91885 xyz:SP500 >= 7420 at 01-04 21:00 UTC (skew) | 5.1c | 0 | 0 | 0 | 0 | ok |
-| #87802 xyz:DRAM >= 38 at 01-08 21:00 UTC (skew) | 5.3c | 0 | 0 | 0 | 0 | ok |
-| #93944 BTC >= 48663 at 12-31 06:00 UTC (daily) | 1.8c | 20 | 0 | 1 | 0.447 | competition: spread under 2c |
-| #93442 BTC >= 48000 at 12-30 21:00 UTC (out) | 2.4c | 60 | 1 | 1 | 0.441 | competition: 2+ known-bot/two-sided makers |
-| #93389 HYPE >= 64 at 12-30 21:00 UTC (fox 60s VWAP) | 1.3c | 8 | 0 | 1 | 0.354 | competition: spread under 2c |
-| #93382 HYPE >= 64 at 12-30 21:00 UTC (out) | 2.6c | 20 | 1 | 2 | 0.284 | competition: 2+ known-bot/two-sided makers |
-| #93444 BTC >= 49000 at 12-30 21:00 UTC (out) | 1.7c | 20 | 1 | 2 | 0.268 | competition: spread under 2c |
-| #93443 BTC >= 48500 at 12-30 21:00 UTC (out) | 1.4c | 20 | 1 | 2 | 0.185 | competition: spread under 2c |
+| #93440 BTC >= 47000 at 12-30 21:00 UTC (out) | 26.0c | 2 | 0 | 0 | 5 | ok |
+| #93393 HYPE >= 63 at 12-30 21:00 UTC (fox 60s VWAP) | 3.6c | 26 | 0 | 0 | 3.587 | ok |
+| #93366 HYPE >= 66 at 12-30 21:00 UTC (fox 60s VWAP) | 3.2c | 12 | 0 | 0 | 2.159 | ok |
+| #93951 SOL >= 60.162 at 12-31 06:00 UTC (daily) | 6.7c | 18 | 0 | 1 | 1.921 | ok |
+| #93442 BTC >= 48000 at 12-30 21:00 UTC (out) | 3.1c | 20 | 0 | 1 | 0.691 | ok |
+| #87794 xyz:NVDA >= 140 at 01-08 21:00 UTC (skew) | 9.2c | 0 | 0 | 0 | 0 | ok |
+| #91885 xyz:SP500 >= 7420 at 01-04 21:00 UTC (skew) | 4.8c | 0 | 0 | 0 | 0 | ok |
+| #87802 xyz:DRAM >= 38 at 01-08 21:00 UTC (skew) | 4.8c | 0 | 0 | 0 | 0 | ok |
+| #93389 HYPE >= 64 at 12-30 21:00 UTC (fox 60s VWAP) | 1.9c | 8 | 0 | 1 | 0.501 | competition: spread under 2c |
+| #93944 BTC >= 48663 at 12-31 06:00 UTC (daily) | 0.9c | 20 | 0 | 1 | 0.356 | competition: spread under 2c |
+| #93382 HYPE >= 64 at 12-30 21:00 UTC (out) | 1.8c | 20 | 1 | 2 | 0.292 | competition: spread under 2c |
+| #93384 HYPE >= 65 at 12-30 21:00 UTC (out) | 1.4c | 20 | 1 | 1 | 0.271 | competition: spread under 2c |
+| #93443 BTC >= 48500 at 12-30 21:00 UTC (out) | 1.7c | 20 | 1 | 2 | 0.254 | competition: spread under 2c |
+| #93444 BTC >= 49000 at 12-30 21:00 UTC (out) | 1.4c | 20 | 1 | 2 | 0.239 | competition: spread under 2c |
 
 ## Why markets were skipped (this run)
 
@@ -58,8 +57,8 @@ Not-held markets that passed the other filters, scored on public prints of the l
 | type touch | 28 |
 | under 6h to expiry | 9 |
 | empty/one-sided book | 9 |
-| competition: spread under 2c | 4 |
-| competition: 2+ known-bot/two-sided makers | 2 |
+| competition: spread under 2c | 6 |
+| headline tripwire | 1 |
 | shock breaker: pause | 1 |
 | US hours: before the open | 3 |
 
