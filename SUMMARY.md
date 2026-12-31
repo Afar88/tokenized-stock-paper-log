@@ -7,31 +7,32 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
 - **Days covered:** 4 (2026-12-28 to 2026-12-31); started 2026-12-28T23:05 UTC
-- **Runs:** 2556 (NO_MARKET 37, OK 2203, PAUSED 316)
-- **Quotes posted:** 3788; **fills:** 17 (125 shares); **settlements:** 4
+- **Runs:** 2731 (NO_MARKET 38, OK 2377, PAUSED 316)
+- **Quotes posted:** 4257; **fills:** 18 (128 shares); **settlements:** 4
 - **Fees paid:** $0.0153
-- **PnL:** realized $-14.49 (after fees), unrealized $+0.00
-- **Equity:** $15.51 vs $30.00 start ($-14.49, -48.29%)
-- **Latest run (2026-12-31 15:12 UTC):** OK, market #94859 xyz:SP500 >= 7315 at 01-06 21:00 UTC (skew); #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew), 2 quotes, inventory flat
+- **PnL:** realized $-14.49 (after fees), unrealized $-0.47
+- **Equity:** $15.04 vs $30.00 start ($-14.96, -49.87%)
+- **Latest run (2026-12-31 16:12 UTC):** OK, market #94839 BTC >= 50000 at 12-31 21:00 UTC (fox 60s VWAP); #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew); #94827 ETH >= 1600 at 12-31 21:00 UTC (fox 60s VWAP), 0 quotes, inventory #94839 3 YES @ 41.0c
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-31](hip4/reports/2026-12-31.md) | 213 | 60 | 0 | 2 | $0.0000 | $-6.25 | $15.51 |
+| [2026-12-31](hip4/reports/2026-12-31.md) | 388 | 529 | 1 | 2 | $0.0000 | $-6.25 | $15.04 |
 | [2026-12-30](hip4/reports/2026-12-30.md) | 1346 | 3019 | 4 | 1 | $0.0002 | $-3.06 | $18.12 |
 | [2026-12-29](hip4/reports/2026-12-29.md) | 989 | 693 | 13 | 1 | $0.0151 | $-5.17 | $21.99 |
 | [2026-12-28](hip4/reports/2026-12-28.md) | 8 | 16 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
 
 ### Self-grading
 
-- **Fills graded:** 17 of 17 (125 shares); timed markouts ok 48, pending 0, missing 3. Markout = PnL per share vs our fill price, from our side, against the later book mid (share-weighted).
+- **Fills graded:** 18 of 18 (128 shares); timed markouts ok 49, pending 2, missing 3. Markout = PnL per share vs our fill price, from our side, against the later book mid (share-weighted).
 
 | Market type | Side | +10m | +30m | +60m | At settlement |
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | crypto daily | ask | -3.25c (n=2) | -3.44c (n=3) | -3.24c (n=3) | -44.61c (n=3) |
 | crypto daily | bid | +0.97c (n=1) | -5.05c (n=2) | -9.19c (n=2) | -23.84c (n=2) |
+| crypto_fox_vwap | bid | -11.09c (n=1) | n/a | n/a | n/a |
 | stock/index binary | ask | +0.74c (n=4) | -2.96c (n=4) | -3.37c (n=4) | +43.23c (n=4) |
 | stock/index binary | bid | -3.44c (n=7) | -7.29c (n=8) | -7.74c (n=8) | -34.12c (n=8) |
-| **all** |  | -1.38c (n=14) | -5.35c (n=17) | -6.04c (n=17) | -11.58c (n=17) |
+| **all** |  | -1.67c (n=15) | -5.35c (n=17) | -6.04c (n=17) | -11.58c (n=17) |
 
 - **Calibration:** 38 settled markets scored; model Brier 0.1116 vs book Brier 0.1080 (log loss 0.3660 vs 0.3679); lower is better.
 
