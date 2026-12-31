@@ -7,33 +7,33 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
 - **Days covered:** 4 (2026-12-28 to 2026-12-31); started 2026-12-28T23:05 UTC
-- **Runs:** 3040 (NO_MARKET 38, OK 2686, PAUSED 316)
-- **Quotes posted:** 4823; **fills:** 21 (147 shares); **settlements:** 4
+- **Runs:** 3171 (NO_MARKET 38, OK 2817, PAUSED 316)
+- **Quotes posted:** 5080; **fills:** 21 (147 shares); **settlements:** 4
 - **Fees paid:** $0.0178
-- **PnL:** realized $-14.43 (after fees), unrealized $-3.23
-- **Equity:** $12.34 vs $30.00 start ($-17.66, -58.87%)
-- **Latest run (2026-12-31 18:12 UTC):** OK, market #94827 ETH >= 1600 at 12-31 21:00 UTC (fox 60s VWAP); #94839 BTC >= 50000 at 12-31 21:00 UTC (fox 60s VWAP); #87663 HYPE >= 70 at 01-01 21:00 UTC (skew); #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew), 0 quotes, inventory #94827 7 YES @ 47.0c; #94839 3 YES @ 41.0c
+- **PnL:** realized $-14.43 (after fees), unrealized $-2.73
+- **Equity:** $12.84 vs $30.00 start ($-17.16, -57.21%)
+- **Latest run (2026-12-31 19:12 UTC):** OK, market #94827 ETH >= 1600 at 12-31 21:00 UTC (fox 60s VWAP); #94839 BTC >= 50000 at 12-31 21:00 UTC (fox 60s VWAP); #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew); #86963 BTC >= 50000 at 01-01 08:00 UTC (skew), 2 quotes, inventory #94827 7 YES @ 47.0c; #94839 3 YES @ 41.0c
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-31](hip4/reports/2026-12-31.md) | 697 | 1095 | 4 | 2 | $0.0026 | $-6.20 | $12.34 |
+| [2026-12-31](hip4/reports/2026-12-31.md) | 828 | 1352 | 4 | 2 | $0.0026 | $-6.20 | $12.84 |
 | [2026-12-30](hip4/reports/2026-12-30.md) | 1346 | 3019 | 4 | 1 | $0.0002 | $-3.06 | $18.12 |
 | [2026-12-29](hip4/reports/2026-12-29.md) | 989 | 693 | 13 | 1 | $0.0151 | $-5.17 | $21.99 |
 | [2026-12-28](hip4/reports/2026-12-28.md) | 8 | 16 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
 
 ### Self-grading
 
-- **Fills graded:** 21 of 21 (147 shares); timed markouts ok 56, pending 4, missing 3. Markout = PnL per share vs our fill price, from our side, against the later book mid (share-weighted).
+- **Fills graded:** 21 of 21 (147 shares); timed markouts ok 60, pending 0, missing 3. Markout = PnL per share vs our fill price, from our side, against the later book mid (share-weighted).
 
 | Market type | Side | +10m | +30m | +60m | At settlement |
 | :--- | :--- | ---: | ---: | ---: | ---: |
 | crypto daily | ask | -3.25c (n=2) | -3.44c (n=3) | -3.24c (n=3) | -44.61c (n=3) |
 | crypto daily | bid | +0.97c (n=1) | -5.05c (n=2) | -9.19c (n=2) | -23.84c (n=2) |
-| crypto_fox_vwap | ask | -8.69c (n=1) | n/a | n/a | n/a |
-| crypto_fox_vwap | bid | -7.26c (n=3) | -20.06c (n=2) | -28.05c (n=2) | n/a |
+| crypto_fox_vwap | ask | -8.69c (n=1) | -7.01c (n=1) | -10.33c (n=1) | n/a |
+| crypto_fox_vwap | bid | -7.26c (n=3) | -9.56c (n=3) | -13.31c (n=3) | n/a |
 | stock/index binary | ask | +0.74c (n=4) | -2.96c (n=4) | -3.37c (n=4) | +43.23c (n=4) |
 | stock/index binary | bid | -3.44c (n=7) | -7.29c (n=8) | -7.74c (n=8) | -34.12c (n=8) |
-| **all** |  | -2.53c (n=18) | -6.44c (n=19) | -7.67c (n=19) | -11.58c (n=17) |
+| **all** |  | -2.53c (n=18) | -5.88c (n=21) | -7.00c (n=21) | -11.58c (n=17) |
 
 - **Calibration:** 38 settled markets scored; model Brier 0.1116 vs book Brier 0.1080 (log loss 0.3660 vs 0.3679); lower is better.
 
