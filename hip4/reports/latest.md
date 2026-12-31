@@ -1,6 +1,6 @@
 # HIP-4 paper market-maker: latest run
 
-Run 2466 at 2026-12-31 10:12 UTC. **Paper only**: no wallet, no real orders.
+Run 2478 at 2026-12-31 11:12 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** PAUSED
 - **Markets worked:** 0 of max 8
@@ -19,13 +19,13 @@ Run 2466 at 2026-12-31 10:12 UTC. **Paper only**: no wallet, no real orders.
 | Reason | Markets |
 | :--- | ---: |
 | type sports | 178 |
-| 24h volume < $200 | 106 |
+| 24h volume < $200 | 104 |
 | type other | 41 |
 | type range/scalar | 29 |
 | type touch | 27 |
 | under 6h to expiry | 9 |
 | under 1h to expiry | 5 |
-| crypto underlying not in list | 3 |
+| crypto underlying not in list | 4 |
 
 ## Self-grading
 
