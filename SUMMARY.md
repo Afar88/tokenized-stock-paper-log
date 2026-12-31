@@ -7,16 +7,16 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
 - **Days covered:** 4 (2026-12-28 to 2026-12-31); started 2026-12-28T23:05 UTC
-- **Runs:** 3171 (NO_MARKET 38, OK 2817, PAUSED 316)
-- **Quotes posted:** 5080; **fills:** 21 (147 shares); **settlements:** 4
+- **Runs:** 3300 (NO_MARKET 38, OK 2946, PAUSED 316)
+- **Quotes posted:** 5362; **fills:** 21 (147 shares); **settlements:** 4
 - **Fees paid:** $0.0178
-- **PnL:** realized $-14.43 (after fees), unrealized $-2.73
-- **Equity:** $12.84 vs $30.00 start ($-17.16, -57.21%)
-- **Latest run (2026-12-31 19:12 UTC):** OK, market #94827 ETH >= 1600 at 12-31 21:00 UTC (fox 60s VWAP); #94839 BTC >= 50000 at 12-31 21:00 UTC (fox 60s VWAP); #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew); #86963 BTC >= 50000 at 01-01 08:00 UTC (skew), 2 quotes, inventory #94827 7 YES @ 47.0c; #94839 3 YES @ 41.0c
+- **PnL:** realized $-14.43 (after fees), unrealized $-2.65
+- **Equity:** $12.91 vs $30.00 start ($-17.09, -56.96%)
+- **Latest run (2026-12-31 20:12 UTC):** OK, market #94827 ETH >= 1600 at 12-31 21:00 UTC (fox 60s VWAP); #94839 BTC >= 50000 at 12-31 21:00 UTC (fox 60s VWAP); #86963 BTC >= 50000 at 01-01 08:00 UTC (skew); #94859 xyz:SP500 >= 7315 at 01-06 21:00 UTC (skew); #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew), 2 quotes, inventory #94827 7 YES @ 47.0c; #94839 3 YES @ 41.0c
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-31](hip4/reports/2026-12-31.md) | 828 | 1352 | 4 | 2 | $0.0026 | $-6.20 | $12.84 |
+| [2026-12-31](hip4/reports/2026-12-31.md) | 957 | 1634 | 4 | 2 | $0.0026 | $-6.20 | $12.91 |
 | [2026-12-30](hip4/reports/2026-12-30.md) | 1346 | 3019 | 4 | 1 | $0.0002 | $-3.06 | $18.12 |
 | [2026-12-29](hip4/reports/2026-12-29.md) | 989 | 693 | 13 | 1 | $0.0151 | $-5.17 | $21.99 |
 | [2026-12-28](hip4/reports/2026-12-28.md) | 8 | 16 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |

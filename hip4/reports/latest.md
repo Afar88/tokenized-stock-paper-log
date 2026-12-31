@@ -1,33 +1,32 @@
 # HIP-4 paper market-maker: latest run
 
-Run 3171 at 2026-12-31 19:12 UTC. **Paper only**: no wallet, no real orders.
+Run 3300 at 2026-12-31 20:12 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** OK
-- **Markets worked:** 4 of max 8
+- **Markets worked:** 5 of max 8
 - **Quotes resting:** 6 (2 new, 4 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #94827 7 YES @ 47.0c; #94839 3 YES @ 41.0c
-- **Equity:** $12.84 vs $30.00 start ($-17.16); cash $11.05, inventory $1.79
-- **PnL:** realized $-14.43 (after fees), unrealized $-2.73; fees paid $0.0178
+- **Equity:** $12.91 vs $30.00 start ($-17.09); cash $11.05, inventory $1.87
+- **PnL:** realized $-14.43 (after fees), unrealized $-2.65; fees paid $0.0178
 - **Drawdown guard:** ok
 - **Trading rules:** on; US regular session open; next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
-- **Exit guard:** #94827 exit guard: held ask at 26.1c (wanted 10.1c; headline pause); #94839 exit guard: step-limited ask to 16.5c (wanted 1.6c; previous 19.5c, max step)
-- **Headlines:** 4 checked, 0 flagged, pauses active: ETH until 19:32 UTC
-- **Notes:** #94839 empty/one-sided book; marked at cost; #94827 headline tripwire: opening quotes paused until 2026-12-31 19:32 UTC; `Ethereum Starts Phasing Out 0x00 Validators Holding 317,300 ETH - The Crypto Times — Ethereum is starting to phase out 0x00 validators holding over 317,000 ETH, which is a major technical event that could impact circulating supply and staking dynamics.`; #94839 empty/one-sided book: no opening quotes or top-ups, reduce only; we leave it once flat; #94827 exit guard: held ask at 26.1c (wanted 10.1c; headline pause); #94839 exit guard: step-limited ask to 16.5c (wanted 1.6c; previous 19.5c, max step)
+- **Headlines:** 5 checked, 0 flagged, pauses active: none
+- **Notes:** #94839 empty/one-sided book; marked at cost; #94827 past the quote cutoff; holding to settlement; #94839 past the quote cutoff; holding to settlement
 
 ## Markets
 
 | Market | State | Fair (band) | Book | Quotes | Position | Cost basis | Buying reserved | Inventory skew | Trend A/B |
 | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| #94827 ETH >= 1600 at 12-31 21:00 UTC (fox 60s VWAP) | reduce | 5.4c (1.6c-14.1c) | 5.8c / 10.2c | ask 7 @ 26.1c (reduce, kept) | 7 YES @ 47.0c | $3.29 | $0.00 | -2.05c (holding YES) | A control (perp -0.05%) |
-| #94839 BTC >= 50000 at 12-31 21:00 UTC (fox 60s VWAP) | reduce only (bad book) | 0.3c (0.0c-3.1c) | 0.2c / 3.5c | ask 3 @ 16.5c (reduce, kept) | 3 YES @ 41.0c | $1.23 | $0.00 | -0.19c (holding YES) | A control (perp -0.03%) |
-| #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew) | quote | 32.6c (27.7c-37.8c) | 32.9c / 38.4c | bid 12 @ 27.1c (open, kept), ask 5 @ 38.3c (open, kept) | flat | $0.00 | $6.34 | 0 | A control (perp +0.04%) |
-| #86963 BTC >= 50000 at 01-01 08:00 UTC (skew) | quote | 14.6c (8.1c-23.9c) | 8.8c / 18.2c | bid 16 @ 6.6c (open), ask 2 @ 22.6c (open) | flat | $0.00 | $2.60 | 0 | A control (perp -0.03%) |
+| #94827 ETH >= 1600 at 12-31 21:00 UTC (fox 60s VWAP) | hold to settlement | n/a | n/a | none | 7 YES @ 47.0c | $3.29 | $0.00 | n/a | A control (perp n/a) |
+| #94839 BTC >= 50000 at 12-31 21:00 UTC (fox 60s VWAP) | hold to settlement | n/a | n/a | none | 3 YES @ 41.0c | $1.23 | $0.00 | n/a | A control (perp n/a) |
+| #86963 BTC >= 50000 at 01-01 08:00 UTC (skew) | quote | 16.7c (9.9c-25.8c) | 8.9c / 19.4c | bid 36 @ 8.5c (open, kept), ask 4 @ 24.4c (open, kept) | flat | $0.00 | $6.08 | 0 | A control (perp -0.28%) |
+| #94859 xyz:SP500 >= 7315 at 01-06 21:00 UTC (skew) | quote | 30.8c (24.9c-37.3c) | 27.4c / 36.2c | bid 5 @ 24.6c (open), ask 2 @ 37.1c (open) | flat | $0.00 | $2.49 | 0 | B tilt +2.26c (perp +0.20%) |
+| #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew) | quote | 36.9c (33.0c-40.8c) | 38.5c / 42.6c | bid 4 @ 32.8c (open, kept), ask 2 @ 42.9c (open, kept) | flat | $0.00 | $2.45 | 0 | A control (perp +0.33%) |
 
-- **#94827 model:** perp 1579.45, sigma 56.5% (realized 48.1%, book-implied 64.8%, realized weight 0.50), half-width 6.2c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL ETH perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +0.3 bp (61 prints), 60s averaging in the variance; `perp:ETH|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=ETH|seconds:60|threshold:1600|time:20261231-2100`
-- **#94839 model:** perp 49127.5, sigma 44.1% (realized 46.1%, book-implied 42.1%, realized weight 0.50), half-width 1.5c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL BTC perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +3.8 bp (206 prints), 60s averaging in the variance; `perp:BTC|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=BTC|seconds:60|threshold:50000|time:20261231-2100`
-- **#94856 model:** perp 27157.5, sigma 18.3% (realized 13.9%, book-implied 22.8%, realized weight 0.50), half-width 5.1c (width x1.00), fee x2; type stock/index binary; competition score 3.678 (0 bot/two-sided makers); `perp:xyz:XYZ100|priceDescription:the Hyperliquid xyz:XYZ100 perp trade|seconds:90|threshold:27440|time:20270106-2100`
-- **#86963 model:** perp 49127.5, sigma 44.1% (realized 46.1%, book-implied 42.1%, realized weight 0.50), half-width 7.9c (width x1.00), fee x2; type crypto binary; competition score 2.686 (1 bot/two-sided makers); `perp:BTC|priceDescription:the Hyperliquid BTC perp trade (weekly)|seconds:90|threshold:50000|time:20270101-0800`
+- **#86963 model:** perp 49269.5, sigma 41.8% (realized 46.1%, book-implied 37.6%, realized weight 0.50), half-width 7.9c (width x1.00), fee x2; type crypto binary; competition score 3 (1 bot/two-sided makers); `perp:BTC|priceDescription:the Hyperliquid BTC perp trade (weekly)|seconds:90|threshold:50000|time:20270101-0800`
+- **#94859 model:** perp 7254.15, sigma 11.6% (realized 8.9%, book-implied 14.0%, realized weight 0.50), half-width 6.2c (width x1.00), fee x2; type stock/index binary; competition score 2.936 (0 bot/two-sided makers); `perp:xyz:SP500|priceDescription:the Hyperliquid xyz:SP500 perp trade|seconds:90|threshold:7315|time:20270106-2100`
+- **#94856 model:** perp 27232.5, sigma 18.2% (realized 14.0%, book-implied n/a, realized weight 0.50), half-width 3.9c (width x1.00), fee x2; type stock/index binary; competition score 2.741 (0 bot/two-sided makers); `perp:xyz:XYZ100|priceDescription:the Hyperliquid xyz:XYZ100 perp trade|seconds:90|threshold:27440|time:20270106-2100`
 
 ## Competition filter (this run)
 
@@ -35,17 +34,14 @@ Not-held markets that passed the other filters, scored on public prints of the l
 
 | Market | Spread | Prints | Known bots | Two-sided makers | Score | Result |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew) | 5.5c | 36 | 0 | 0 | 3.678 | ok |
-| #86963 BTC >= 50000 at 01-01 08:00 UTC (skew) | 9.4c | 14 | 1 | 1 | 2.686 | ok |
-| #94859 xyz:SP500 >= 7315 at 01-06 21:00 UTC (skew) | 8.0c | 20 | 0 | 0 | 2.653 | ok |
-| #94834 HYPE >= 69 at 12-31 21:00 UTC (fox 60s VWAP) | 3.1c | 12 | 0 | 0 | 2.069 | ok |
-| #87798 xyz:CL >= 84 at 01-08 21:00 UTC (skew) | 6.1c | 8 | 0 | 0 | 2.024 | ok |
-| #94858 xyz:SP500 >= 7240 at 01-06 21:00 UTC (skew) | 6.0c | 20 | 0 | 0 | 2.012 | ok |
-| #87792 xyz:GOLD >= 3750 at 01-08 21:00 UTC (skew) | 6.2c | 8 | 0 | 1 | 1.654 | ok |
-| #87663 HYPE >= 70 at 01-01 21:00 UTC (skew) | 9.2c | 2 | 1 | 0 | 1.533 | ok |
-| #91862 xyz:XYZ100 >= 27405 at 01-04 21:00 UTC (skew) | 3.8c | 12 | 0 | 0 | 1.255 | ok |
-| #94828 BTC >= 49500 at 12-31 21:00 UTC (fox 60s VWAP) | 3.0c | 26 | 0 | 1 | 1.016 | ok |
-| #94831 BTC >= 49000 at 12-31 21:00 UTC (fox 60s VWAP) | 3.4c | 20 | 0 | 1 | 0.377 | ok |
+| #86963 BTC >= 50000 at 01-01 08:00 UTC (skew) | 10.5c | 14 | 1 | 1 | 3 | ok |
+| #94859 xyz:SP500 >= 7315 at 01-06 21:00 UTC (skew) | 8.8c | 20 | 0 | 0 | 2.936 | ok |
+| #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew) | 4.1c | 36 | 0 | 0 | 2.741 | ok |
+| #94858 xyz:SP500 >= 7240 at 01-06 21:00 UTC (skew) | 6.4c | 20 | 0 | 0 | 2.133 | ok |
+| #87798 xyz:CL >= 84 at 01-08 21:00 UTC (skew) | 6.3c | 8 | 0 | 0 | 2.101 | ok |
+| #87663 HYPE >= 70 at 01-01 21:00 UTC (skew) | 12.6c | 2 | 1 | 0 | 2.1 | ok |
+| #91862 xyz:XYZ100 >= 27405 at 01-04 21:00 UTC (skew) | 5.2c | 12 | 0 | 0 | 1.734 | ok |
+| #87792 xyz:GOLD >= 3750 at 01-08 21:00 UTC (skew) | 6.3c | 8 | 0 | 1 | 1.674 | ok |
 
 ## Why markets were skipped (this run)
 
@@ -53,14 +49,12 @@ Not-held markets that passed the other filters, scored on public prints of the l
 | :--- | ---: |
 | type sports | 178 |
 | under 6h to expiry | 86 |
-| 24h volume < $200 | 64 |
+| 24h volume < $200 | 50 |
 | type other | 41 |
+| under 1h to expiry | 34 |
 | type range/scalar | 29 |
 | type touch | 27 |
-| empty/one-sided book | 15 |
-| crypto market not daily | 11 |
-| headline tripwire | 1 |
-| held market: empty/one-sided book (reduce only) | 1 |
+| empty/one-sided book | 10 |
 
 ## Self-grading
 
