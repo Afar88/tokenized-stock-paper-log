@@ -7,16 +7,16 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
 - **Days covered:** 4 (2026-12-28 to 2026-12-31); started 2026-12-28T23:05 UTC
-- **Runs:** 2406 (NO_MARKET 36, OK 2170, PAUSED 200)
-- **Quotes posted:** 3728; **fills:** 17 (125 shares); **settlements:** 2
+- **Runs:** 2418 (NO_MARKET 36, OK 2170, PAUSED 212)
+- **Quotes posted:** 3728; **fills:** 17 (125 shares); **settlements:** 4
 - **Fees paid:** $0.0153
-- **PnL:** realized $-8.24 (after fees), unrealized $+0.00
-- **Equity:** $21.76 vs $30.00 start ($-8.24, -27.45%)
-- **Latest run (2026-12-31 05:12 UTC):** PAUSED, market none, 0 quotes, inventory #93944 7 NO @ 45.0c; #93951 7 NO @ 44.3c
+- **PnL:** realized $-14.49 (after fees), unrealized $+0.00
+- **Equity:** $15.51 vs $30.00 start ($-14.49, -48.29%)
+- **Latest run (2026-12-31 06:12 UTC):** PAUSED, market none, 0 quotes, inventory flat
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-31](hip4/reports/2026-12-31.md) | 63 | 0 | 0 | 0 | $0.0000 | $+0.00 | $21.76 |
+| [2026-12-31](hip4/reports/2026-12-31.md) | 75 | 0 | 0 | 2 | $0.0000 | $-6.25 | $15.51 |
 | [2026-12-30](hip4/reports/2026-12-30.md) | 1346 | 3019 | 4 | 1 | $0.0002 | $-3.06 | $18.12 |
 | [2026-12-29](hip4/reports/2026-12-29.md) | 989 | 693 | 13 | 1 | $0.0151 | $-5.17 | $21.99 |
 | [2026-12-28](hip4/reports/2026-12-28.md) | 8 | 16 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
@@ -27,18 +27,18 @@ Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no 
 
 | Market type | Side | +10m | +30m | +60m | At settlement |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| crypto daily | ask | -3.25c (n=2) | -3.44c (n=3) | -3.24c (n=3) | n/a |
-| crypto daily | bid | +0.97c (n=1) | -5.05c (n=2) | -9.19c (n=2) | -31.20c (n=1) |
+| crypto daily | ask | -3.25c (n=2) | -3.44c (n=3) | -3.24c (n=3) | -44.61c (n=3) |
+| crypto daily | bid | +0.97c (n=1) | -5.05c (n=2) | -9.19c (n=2) | -23.84c (n=2) |
 | stock/index binary | ask | +0.74c (n=4) | -2.96c (n=4) | -3.37c (n=4) | +43.23c (n=4) |
 | stock/index binary | bid | -3.44c (n=7) | -7.29c (n=8) | -7.74c (n=8) | -34.12c (n=8) |
-| **all** |  | -1.38c (n=14) | -5.35c (n=17) | -6.04c (n=17) | -7.59c (n=13) |
+| **all** |  | -1.38c (n=14) | -5.35c (n=17) | -6.04c (n=17) | -11.58c (n=17) |
 
-- **Calibration:** 36 settled markets scored; model Brier 0.1101 vs book Brier 0.1075 (log loss 0.3604 vs 0.3653); lower is better.
+- **Calibration:** 38 settled markets scored; model Brier 0.1116 vs book Brier 0.1080 (log loss 0.3660 vs 0.3679); lower is better.
 
 | Market type | Settled | Model Brier | Book Brier | Model log loss | Book log loss |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | crypto binary | 12 | 0.1039 | 0.0864 | 0.3461 | 0.3266 |
-| crypto daily | 5 | 0.1582 | 0.1569 | 0.4718 | 0.4732 |
+| crypto daily | 7 | 0.1527 | 0.1451 | 0.4701 | 0.4564 |
 | crypto_fox_vwap | 17 | 0.0941 | 0.1028 | 0.3222 | 0.3493 |
 | stock/index binary | 2 | 0.1623 | 0.1512 | 0.4926 | 0.4634 |
 
