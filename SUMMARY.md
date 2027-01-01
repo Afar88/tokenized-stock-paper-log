@@ -6,17 +6,18 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
-- **Days covered:** 4 (2026-12-28 to 2026-12-31); started 2026-12-28T23:05 UTC
-- **Runs:** 3644 (NO_MARKET 42, OK 3286, PAUSED 316)
-- **Quotes posted:** 6001; **fills:** 21 (147 shares); **settlements:** 6
+- **Days covered:** 5 (2026-12-28 to 2027-01-01); started 2026-12-28T23:05 UTC
+- **Runs:** 3715 (NO_MARKET 42, OK 3357, PAUSED 316)
+- **Quotes posted:** 6084; **fills:** 21 (147 shares); **settlements:** 6
 - **Fees paid:** $0.0178
 - **PnL:** realized $-18.95 (after fees), unrealized $+0.00
 - **Equity:** $11.05 vs $30.00 start ($-18.95, -63.18%)
-- **Latest run (2026-12-31 23:12 UTC):** OK, market #96307 BTC >= 48500 at 01-01 21:00 UTC (fox 60s VWAP); #87663 HYPE >= 70 at 01-01 21:00 UTC (skew), 3 quotes, inventory flat
+- **Latest run (2027-01-01 00:12 UTC):** OK, market #96307 BTC >= 48500 at 01-01 21:00 UTC (fox 60s VWAP), 2 quotes, inventory flat
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2026-12-31](hip4/reports/2026-12-31.md) | 1301 | 2273 | 4 | 4 | $0.0026 | $-10.72 | $11.05 |
+| [2027-01-01](hip4/reports/2027-01-01.md) | 6 | 11 | 0 | 0 | $0.0000 | $+0.00 | $11.05 |
+| [2026-12-31](hip4/reports/2026-12-31.md) | 1366 | 2345 | 4 | 4 | $0.0026 | $-10.72 | $11.05 |
 | [2026-12-30](hip4/reports/2026-12-30.md) | 1346 | 3019 | 4 | 1 | $0.0002 | $-3.06 | $18.12 |
 | [2026-12-29](hip4/reports/2026-12-29.md) | 989 | 693 | 13 | 1 | $0.0151 | $-5.17 | $21.99 |
 | [2026-12-28](hip4/reports/2026-12-28.md) | 8 | 16 | 0 | 0 | $0.0000 | $+0.00 | $30.00 |
@@ -45,6 +46,7 @@ Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no 
 | stock/index binary | 2 | 0.1623 | 0.1512 | 0.4926 | 0.4634 |
 
 - **Auto-tuning (gated):** crypto daily width x1.00, realized-vol weight 0.50; crypto binary width x1.00, realized-vol weight 0.50; stock/index binary width x1.00, realized-vol weight 0.50
+  - 2027-01-01 crypto_fox_vwap vol_w 0.55 -> 0.6: realized-vol fair Brier 0.0619 beats book-implied 0.0721 over 27 settlements: more realized
   - 2026-12-31 crypto_fox_vwap vol_w 0.5 -> 0.55: realized-vol fair Brier 0.0664 beats book-implied 0.0764 over 25 settlements: more realized
 
 ## Archived: tokenized-stock paper bot (retired 2026-12-28)
