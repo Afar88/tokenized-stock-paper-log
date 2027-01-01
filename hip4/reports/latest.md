@@ -1,14 +1,14 @@
 # HIP-4 paper market-maker: latest run
 
-Run 4622 at 2027-01-01 20:13 UTC. **Paper only**: no wallet, no real orders.
+Run 4634 at 2027-01-01 21:13 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** PAUSED
 - **Markets worked:** 0 of max 8
 - **Quotes resting:** 0 (0 new, 0 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #96901 8 NO @ 39.9c
-- **Equity:** $9.28 vs $30.00 start ($-20.72); cash $7.86, inventory $1.43
-- **PnL:** realized $-18.95 (after fees), unrealized $-1.76; fees paid $0.0178
+- **Equity:** $12.50 vs $30.00 start ($-17.50); cash $7.86, inventory $4.64
+- **PnL:** realized $-18.95 (after fees), unrealized $+1.45; fees paid $0.0178
 - **Drawdown guard:** paused
 - **Trading rules:** on; US regular session closed (NYSE holiday); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
 - **Headlines:** 0 checked, 0 flagged, pauses active: none
@@ -19,12 +19,12 @@ Run 4622 at 2027-01-01 20:13 UTC. **Paper only**: no wallet, no real orders.
 | Reason | Markets |
 | :--- | ---: |
 | type sports | 191 |
-| under 6h to expiry | 81 |
-| 24h volume < $200 | 67 |
+| 24h volume < $200 | 151 |
 | type other | 41 |
-| under 1h to expiry | 36 |
-| type touch | 30 |
+| type touch | 29 |
 | type range/scalar | 29 |
+| under 6h to expiry | 20 |
+| under 1h to expiry | 5 |
 | type external-feed | 3 |
 
 ## Self-grading
@@ -41,31 +41,31 @@ Run 4622 at 2027-01-01 20:13 UTC. **Paper only**: no wallet, no real orders.
 | stock/index binary | bid (bought YES) | -3.44c (n=7) | -7.29c (n=8) | -7.74c (n=8) | -34.12c (n=8) |
 | **all** |  | -2.40c (n=19) | -5.90c (n=22) | -6.84c (n=22) | -12.88c (n=21) |
 
-- **Calibration:** 52 settled markets scored (model fair and book mid from our last snapshot before expiry); 34 priced markets not settled/scored yet. Lower is better.
+- **Calibration:** 70 settled markets scored (model fair and book mid from our last snapshot before expiry); 16 priced markets not settled/scored yet. Lower is better.
 
 | Market type | Settled | Model Brier | Book Brier | Model log loss | Book log loss | Avg hours before expiry |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| crypto binary | 13 | 0.0968 | 0.0810 | 0.3282 | 0.3120 | 10.7 |
+| crypto binary | 20 | 0.1380 | 0.1295 | 0.4284 | 0.4196 | 12.2 |
 | crypto daily | 10 | 0.1102 | 0.1059 | 0.3625 | 0.3582 | 10.0 |
-| crypto daily (fox VWAP) | 27 | 0.0653 | 0.0741 | 0.2460 | 0.2787 | 4.6 |
+| crypto daily (fox VWAP) | 38 | 0.0909 | 0.1095 | 0.3079 | 0.3626 | 6.3 |
 | stock/index binary | 2 | 0.1623 | 0.1512 | 0.4926 | 0.4634 | 6.5 |
-| **all** | 52 | 0.0855 | 0.0849 | 0.2985 | 0.3094 | |
+| **all** | 70 | 0.1092 | 0.1159 | 0.3554 | 0.3812 | |
 
 - **Trend-tilt A/B test:** on. Group B moves S by 0.5 x the perp's last 30-min return (fair change capped at 3c); group A gets no tilt. Groups are fixed per market by a hash of the outcome id; fills and markets from before the test are not counted.
 
 | Group | Fills (shares) | Avg +30m markout | Settled markets | Model Brier | Book Brier |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| A control | 5 (30) | -8.20c (n=5) | 20 | 0.1051 | 0.1034 |
-| B trend tilt | 4 (16) | -3.54c (n=4) | 20 | 0.0494 | 0.0551 |
+| A control | 5 (30) | -8.20c (n=5) | 31 | 0.1320 | 0.1418 |
+| B trend tilt | 4 (16) | -3.54c (n=4) | 27 | 0.0811 | 0.0914 |
 
 - **Auto-tuning:** on, gated. Width needs 30 graded fills per type (range 0.8-2, <= 0.1/day); vol blend needs 20 settlements per type (range 0.3-0.7, <= 0.05/day).
 
 | Market type | Width x | Realized-vol weight | Graded fills (gate) | Avg +30m markout | Settlements (gate) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | crypto daily | 1.00 | 0.50 | 6/30 | -4.65c | 9/20 |
-| crypto binary | 1.00 | 0.50 | 0/30 | n/a | 11/20 |
+| crypto binary | 1.00 | 0.50 | 0/30 | n/a | 18/20 |
 | stock/index binary | 1.00 | 0.50 | 12/30 | -5.67c | 2/20 |
-| crypto daily (fox VWAP) | 1.00 | 0.60 | 4/30 | -8.87c | 27/20 |
+| crypto daily (fox VWAP) | 1.00 | 0.60 | 4/30 | -8.87c | 38/20 |
 
 Tuning changes (latest 10):
 - 01-01 00:02 UTC crypto daily (fox VWAP) vol_w 0.55 -> 0.6: realized-vol fair Brier 0.0619 beats book-implied 0.0721 over 27 settlements: more realized
