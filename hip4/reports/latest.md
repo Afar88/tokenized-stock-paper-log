@@ -1,25 +1,25 @@
 # HIP-4 paper market-maker: latest run
 
-Run 3715 at 2027-01-01 00:12 UTC. **Paper only**: no wallet, no real orders.
+Run 3786 at 2027-01-01 01:12 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** OK
 - **Markets worked:** 1 of max 8
-- **Quotes resting:** 2 (2 new, 0 kept from earlier runs)
+- **Quotes resting:** 2 (0 new, 2 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** flat
 - **Equity:** $11.05 vs $30.00 start ($-18.95); cash $11.05, inventory $0.00
 - **PnL:** realized $-18.95 (after fees), unrealized $+0.00; fees paid $0.0178
 - **Drawdown guard:** ok
 - **Trading rules:** on; US regular session closed (after the close); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
-- **Headlines:** 2 checked, 0 flagged, pauses active: none
+- **Headlines:** 3 checked, 0 flagged, pauses active: none
 
 ## Markets
 
 | Market | State | Fair (band) | Book | Quotes | Position | Cost basis | Buying reserved | Inventory skew | Trend A/B |
 | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| #96307 BTC >= 48500 at 01-01 21:00 UTC (fox 60s VWAP) | quote | 78.2c (69.9c-85.1c) | 73.8c / 78.1c | bid 5 @ 70.5c (open), ask 22 @ 85.9c (open) | flat | $0.00 | $6.63 | 0 | B tilt +1.89c (perp +0.31%) |
+| #96307 BTC >= 48500 at 01-01 21:00 UTC (fox 60s VWAP) | quote | 72.7c (64.6c-79.4c) | 70.7c / 74.0c | bid 5 @ 64.9c (open, kept), ask 15 @ 79.7c (open, kept) | flat | $0.00 | $6.29 | 0 | B tilt -2.75c (perp -0.35%) |
 
-- **#96307 model:** perp 49394.5, sigma 51.5% (realized 45.7%, book-implied 60.2%, realized weight 0.60), half-width 7.6c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL BTC perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +1.1 bp (205 prints), 60s averaging in the variance; competition score 4.288 (0 bot/two-sided makers); `perp:BTC|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=BTC|seconds:60|threshold:48500|time:20270101-2100`
+- **#96307 model:** perp 49210.5, sigma 43.9% (realized 45.6%, book-implied 41.2%, realized weight 0.60), half-width 7.4c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL BTC perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +1.5 bp (149 prints), 60s averaging in the variance; competition score 3.298 (0 bot/two-sided makers); `perp:BTC|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=BTC|seconds:60|threshold:48500|time:20270101-2100`
 
 ## Competition filter (this run)
 
@@ -27,35 +27,33 @@ Not-held markets that passed the other filters, scored on public prints of the l
 
 | Market | Spread | Prints | Known bots | Two-sided makers | Score | Result |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| #96307 BTC >= 48500 at 01-01 21:00 UTC (fox 60s VWAP) | 4.3c | 22 | 0 | 0 | 4.288 | ok |
-| #94859 xyz:SP500 >= 7315 at 01-06 21:00 UTC (skew) | 8.1c | 8 | 0 | 0 | 2.715 | ok |
-| #87663 HYPE >= 70 at 01-01 21:00 UTC (skew) | 21.6c | 2 | 1 | 0 | 2.5 | ok |
-| #87798 xyz:CL >= 84 at 01-08 21:00 UTC (skew) | 6.6c | 8 | 0 | 0 | 2.186 | ok |
-| #86963 BTC >= 50000 at 01-01 08:00 UTC (skew) | 13.8c | 0 | 0 | 0 | 0 | ok |
-| #94858 xyz:SP500 >= 7240 at 01-06 21:00 UTC (skew) | 6.0c | 0 | 0 | 0 | 0 | ok |
+| #96307 BTC >= 48500 at 01-01 21:00 UTC (fox 60s VWAP) | 3.3c | 24 | 0 | 0 | 3.298 | ok |
+| #94859 xyz:SP500 >= 7315 at 01-06 21:00 UTC (skew) | 8.7c | 2 | 0 | 0 | 2.899 | ok |
+| #87663 HYPE >= 70 at 01-01 21:00 UTC (skew) | 21.1c | 0 | 0 | 0 | 0 | ok |
+| #94858 xyz:SP500 >= 7240 at 01-06 21:00 UTC (skew) | 5.7c | 0 | 0 | 0 | 0 | ok |
+| #87798 xyz:CL >= 84 at 01-08 21:00 UTC (skew) | 7.1c | 0 | 0 | 0 | 0 | ok |
 | #94856 xyz:XYZ100 >= 27440 at 01-06 21:00 UTC (skew) | 9.3c | 0 | 0 | 0 | 0 | ok |
-| #91862 xyz:XYZ100 >= 27405 at 01-04 21:00 UTC (skew) | 9.7c | 0 | 0 | 0 | 0 | ok |
-| #96344 BTC >= 49000 at 01-01 21:00 UTC (out) | 5.9c | 20 | 2 | 2 | 0.842 | competition: 2+ known-bot/two-sided makers |
-| #96361 HYPE >= 72 at 01-01 21:00 UTC (out) | 3.6c | 20 | 2 | 1 | 0.659 | competition: 2+ known-bot/two-sided makers |
-| #96359 HYPE >= 70 at 01-01 21:00 UTC (out) | 2.8c | 20 | 2 | 1 | 0.557 | competition: 2+ known-bot/two-sided makers |
-| #96346 BTC >= 50000 at 01-01 21:00 UTC (out) | 3.0c | 20 | 2 | 2 | 0.433 | competition: 2+ known-bot/two-sided makers |
-| #96343 BTC >= 48500 at 01-01 21:00 UTC (out) | 1.5c | 20 | 1 | 2 | 0.249 | competition: spread under 2c |
+| #91862 xyz:XYZ100 >= 27405 at 01-04 21:00 UTC (skew) | 10.0c | 0 | 0 | 0 | 0 | ok |
+| #96360 HYPE >= 71 at 01-01 21:00 UTC (out) | 4.4c | 20 | 2 | 2 | 0.735 | competition: 2+ known-bot/two-sided makers |
+| #96343 BTC >= 48500 at 01-01 21:00 UTC (out) | 2.1c | 20 | 1 | 2 | 0.348 | competition: 2+ known-bot/two-sided makers |
+| #96345 BTC >= 49500 at 01-01 21:00 UTC (out) | 1.7c | 20 | 2 | 1 | 0.333 | competition: spread under 2c |
+| #96344 BTC >= 49000 at 01-01 21:00 UTC (out) | 1.7c | 20 | 2 | 2 | 0.23 | competition: spread under 2c |
 
 ## Why markets were skipped (this run)
 
 | Reason | Markets |
 | :--- | ---: |
-| type sports | 175 |
-| 24h volume < $200 | 123 |
+| type sports | 172 |
+| 24h volume < $200 | 120 |
 | type other | 41 |
-| type touch | 36 |
+| type touch | 30 |
 | type range/scalar | 29 |
-| same-day stock/index/commodity strike | 20 |
-| under 6h to expiry | 13 |
-| empty/one-sided book | 13 |
+| same-day stock/index/commodity strike | 21 |
+| empty/one-sided book | 15 |
+| under 6h to expiry | 14 |
 | spread over 30c | 1 |
-| competition: 2+ known-bot/two-sided makers | 4 |
-| competition: spread under 2c | 1 |
+| competition: spread under 2c | 2 |
+| competition: 2+ known-bot/two-sided makers | 2 |
 | US hours: after the close | 5 |
 
 ## Self-grading
