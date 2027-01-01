@@ -1,65 +1,31 @@
 # HIP-4 paper market-maker: latest run
 
-Run 4436 at 2027-01-01 10:12 UTC. **Paper only**: no wallet, no real orders.
+Run 4512 at 2027-01-01 11:02 UTC. **Paper only**: no wallet, no real orders.
 
-- **Status:** OK
-- **Markets worked:** 2 of max 8
-- **Quotes resting:** 3 (2 new, 1 kept from earlier runs)
+- **Status:** PAUSED
+- **Markets worked:** 0 of max 8
+- **Quotes resting:** 0 (0 new, 0 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #96901 8 NO @ 39.9c
-- **Equity:** $9.94 vs $30.00 start ($-20.06); cash $7.86, inventory $2.08
-- **PnL:** realized $-18.95 (after fees), unrealized $-1.11; fees paid $0.0178
-- **Drawdown guard:** ok
-- **Trading rules:** on; US regular session closed (NYSE holiday); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
-- **Headlines:** 0 checked, 0 flagged, pauses active: none
-
-## Markets
-
-| Market | State | Fair (band) | Book | Quotes | Position | Cost basis | Buying reserved | Inventory skew | Trend A/B |
-| :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| #96901 ETH >= 1592.2 at 01-02 06:00 UTC (daily) | reduce | 73.3c (65.7c-79.8c) | 70.3c / 77.6c | bid 8 @ 68.5c (reduce, kept) | 8 NO @ 39.9c | $3.19 | $0.00 | +2.25c (holding NO) | A control (perp +0.41%) |
-| #96905 SOL >= 59.853 at 01-02 06:00 UTC (daily) | quote | 74.5c (67.3c-80.7c) | 66.6c / 81.5c | bid 5 @ 66.7c (open), ask 17 @ 81.4c (open) | flat | $0.00 | $6.50 | 0 | B tilt +2.80c (perp +0.39%) |
-
-- **#96901 model:** perp 1614.55, sigma 46.3% (realized 47.8%, book-implied 44.9%, realized weight 0.50), half-width 7.0c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:ETH|expiry:20270102-0600|targetPrice:1592.2|period:1d`
-- **#96905 model:** perp 60.6615, sigma 48.3% (realized 53.6%, book-implied 43.1%, realized weight 0.50), half-width 6.7c (width x1.00), fee x1; type crypto daily; competition score 9.925 (0 bot/two-sided makers); `class:priceBinary|underlying:SOL|expiry:20270102-0600|targetPrice:59.853|period:1d`
-
-## Competition filter (this run)
-
-Not-held markets that passed the other filters, scored on public prints of the last 6h. Skip when the spread is under 2c or 2+ known-bot / two-sided-maker addresses traded.
-
-| Market | Spread | Prints | Known bots | Two-sided makers | Score | Result |
-| :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| #96296 HYPE >= 71 at 01-01 21:00 UTC (fox 60s VWAP) | 17.6c | 20 | 0 | 0 | 15 | ok |
-| #96308 BTC >= 49000 at 01-01 21:00 UTC (fox 60s VWAP) | 11.1c | 28 | 0 | 0 | 11.06 | ok |
-| #96905 SOL >= 59.853 at 01-02 06:00 UTC (daily) | 14.9c | 20 | 0 | 0 | 9.925 | ok |
-| #96284 BTC >= 49500 at 01-01 21:00 UTC (fox 60s VWAP) | 9.2c | 20 | 0 | 0 | 9.165 | ok |
-| #96285 ETH >= 1640 at 01-01 21:00 UTC (fox 60s VWAP) | 7.9c | 11 | 0 | 0 | 5.281 | ok |
-| #94859 xyz:SP500 >= 7315 at 01-06 21:00 UTC (skew) | 16.2c | 2 | 0 | 0 | 5 | ok |
-| #96283 HYPE >= 72 at 01-01 21:00 UTC (fox 60s VWAP) | 6.5c | 18 | 0 | 0 | 4.344 | ok |
-| #96288 BTC >= 50000 at 01-01 21:00 UTC (fox 60s VWAP) | 6.2c | 6 | 0 | 0 | 4.121 | ok |
-| #96346 BTC >= 50000 at 01-01 21:00 UTC (out) | 17.1c | 20 | 1 | 1 | 3.75 | ok |
-| #96307 BTC >= 48500 at 01-01 21:00 UTC (fox 60s VWAP) | 4.4c | 8 | 0 | 1 | 1.752 | ok |
-| #96304 HYPE >= 69 at 01-01 21:00 UTC (fox 60s VWAP) | 3.0c | 20 | 0 | 1 | 1.2 | ok |
-| #96897 BTC >= 49148 at 01-02 06:00 UTC (daily) | 2.1c | 20 | 0 | 1 | 0.603 | ok |
-| #95529 BTC >= 50500 at 01-02 08:00 UTC (skew) | 19.3c | 0 | 0 | 0 | 0 | ok |
-| #94858 xyz:SP500 >= 7240 at 01-06 21:00 UTC (skew) | 13.7c | 0 | 0 | 0 | 0 | ok |
-| #87798 xyz:CL >= 84 at 01-08 21:00 UTC (skew) | 9.7c | 0 | 0 | 0 | 0 | ok |
+- **Equity:** $9.55 vs $30.00 start ($-20.45); cash $7.86, inventory $1.69
+- **PnL:** realized $-18.95 (after fees), unrealized $-1.50; fees paid $0.0178
+- **Drawdown guard:** paused
+- **Trading rules:** on; US regular session closed (NYSE holiday); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: #96283 until 11:12 UTC (book spread 20.1c is 3.1x its recent median)
+- **Headlines:** 0 checked, 0 flagged, pauses active: SOL until 11:53 UTC
+- **Notes:** drawdown pause until 2027-01-02 11:00 UTC
 
 ## Why markets were skipped (this run)
 
 | Reason | Markets |
 | :--- | ---: |
 | type sports | 164 |
-| 24h volume < $200 | 115 |
+| 24h volume < $200 | 113 |
 | type other | 41 |
 | type touch | 30 |
 | type range/scalar | 29 |
-| same-day stock/index/commodity strike | 22 |
-| empty/one-sided book | 10 |
 | under 6h to expiry | 9 |
-| spread over 30c | 3 |
-| competition: 2+ known-bot/two-sided makers | 3 |
-| US hours: NYSE holiday | 5 |
+| under 1h to expiry | 5 |
+| type external-feed | 3 |
 
 ## Self-grading
 
