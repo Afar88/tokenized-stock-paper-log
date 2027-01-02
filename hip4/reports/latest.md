@@ -1,35 +1,31 @@
 # HIP-4 paper market-maker: latest run
 
-Run 5444 at 2027-01-02 15:13 UTC. **Paper only**: no wallet, no real orders.
+Run 5543 at 2027-01-02 16:13 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** OK
-- **Markets worked:** 5 of max 8
-- **Quotes resting:** 7 (4 new, 3 kept from earlier runs)
+- **Markets worked:** 3 of max 8
+- **Quotes resting:** 3 (0 new, 3 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #97784 7 YES @ 44.4c; #98369 8 NO @ 42.5c; #98373 9 NO @ 35.7c
-- **Equity:** $19.51 vs $30.00 start ($-10.49); cash $6.12, inventory $13.39
-- **PnL:** realized $-14.15 (after fees), unrealized $+3.66; fees paid $0.0234
+- **Equity:** $18.88 vs $30.00 start ($-11.12); cash $6.12, inventory $12.76
+- **PnL:** realized $-14.15 (after fees), unrealized $+3.03; fees paid $0.0234
 - **Drawdown guard:** ok
-- **Trading rules:** on; US regular session closed (weekend); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
-- **Exit guard:** #97784 exit guard: step-limited ask to 38.3c (wanted 26.1c; previous 41.3c, max step); #98369 exit guard: step-limited bid to 16.1c (wanted 18.6c; previous 13.1c, max step)
-- **Headlines:** 2 checked, 0 flagged, pauses active: none
-- **Notes:** #97784 exit guard: step-limited ask to 38.3c (wanted 26.1c; previous 41.3c, max step); #98369 exit guard: step-limited bid to 16.1c (wanted 18.6c; previous 13.1c, max step)
+- **Trading rules:** on; US regular session closed (weekend); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: #97784 until 16:25 UTC (ETH perp moved 2.02% in 10 min (> 1%)); #98512 until 16:28 UTC (BTC perp moved 1.86% in 10 min (> 1%)); #97796 until 16:16 UTC (HYPE perp moved 1.03% in 10 min (> 1%)); #97794 until 16:18 UTC (HYPE perp moved 1.37% in 10 min (> 1%)); #98366 until 16:22 UTC (BTC perp moved 1.05% in 10 min (> 1%)); #98515 until 16:23 UTC (BTC perp moved 2.18% in 10 min (> 1%)); #97795 until 16:23 UTC (HYPE perp moved 2.64% in 10 min (> 1%)); #97789 until 16:23 UTC (BTC perp moved 2.18% in 10 min (> 1%)); #98369 until 16:25 UTC (ETH perp moved 2.02% in 10 min (> 1%)); #98373 until 16:25 UTC (SOL perp moved 1.66% in 10 min (> 1%)); #98513 until 16:28 UTC (BTC perp moved 1.86% in 10 min (> 1%)); #97787 until 16:28 UTC (ETH perp moved 1.82% in 10 min (> 1%)); #97793 until 16:28 UTC (BTC perp moved 1.86% in 10 min (> 1%)); #97792 until 16:28 UTC (BTC perp moved 1.86% in 10 min (> 1%))
+- **Exit guard:** #97784 exit guard: held ask at 38.3c (wanted 26.1c; shock breaker pause); #98369 exit guard: held bid at 2.7c (wanted 23.1c; shock breaker pause); #98373 exit guard: held bid at 10.8c (wanted 37.0c; shock breaker pause)
+- **Headlines:** 1 checked, 0 flagged, pauses active: none
+- **Notes:** #97784 shock breaker until 16:25 UTC (ETH perp moved 2.02% in 10 min (> 1%)): closing quotes only; #98369 shock breaker until 16:25 UTC (ETH perp moved 2.02% in 10 min (> 1%)): closing quotes only; #98373 shock breaker until 16:25 UTC (SOL perp moved 1.66% in 10 min (> 1%)): closing quotes only; #97784 exit guard: held ask at 38.3c (wanted 26.1c; shock breaker pause); #98369 exit guard: held bid at 2.7c (wanted 23.1c; shock breaker pause); #98373 exit guard: held bid at 10.8c (wanted 37.0c; shock breaker pause)
 
 ## Markets
 
 | Market | State | Fair (band) | Book | Quotes | Position | Cost basis | Buying reserved | Inventory skew | Trend A/B |
 | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| #97784 ETH >= 1520 at 01-02 21:00 UTC (fox 60s VWAP) | reduce | 17.9c (11.1c-26.3c) | 23.4c / 26.2c | ask 7 @ 38.3c (reduce, kept) | 7 YES @ 44.4c | $3.11 | $0.00 | -2.35c (holding YES) | B tilt -3.00c (perp -0.72%) |
-| #98369 ETH >= 1525.7 at 01-03 06:00 UTC (daily) | reduce | 23.0c (16.8c-30.1c) | 26.5c / 32.0c | bid 8 @ 16.1c (reduce, kept) | 8 NO @ 42.5c | $3.40 | $0.00 | +2.25c (holding NO) | B tilt -3.00c (perp -0.72%) |
-| #98373 SOL >= 57.39 at 01-03 06:00 UTC (daily) | reduce | 35.0c (30.6c-39.5c) | 27.5c / 39.4c | bid 9 @ 27.6c (reduce, kept) | 9 NO @ 35.7c | $3.22 | $0.00 | +1.52c (holding NO) | A control (perp -0.48%) |
-| #98513 BTC >= 47500 at 01-03 08:00 UTC (skew) | quote | 21.0c (14.2c-29.2c) | 19.1c / 30.4c | bid 8 @ 13.4c (open), ask 2 @ 30.3c (open) | flat | $0.00 | $2.47 | 0 | A control (perp -0.36%) |
-| #98512 BTC >= 46000 at 01-03 08:00 UTC (skew) | quote | 72.4c (64.4c-79.2c) | 69.6c / 80.0c | bid 2 @ 65.0c (open), ask 5 @ 79.9c (open) | flat | $0.00 | $2.30 | 0 | B tilt -2.71c (perp -0.36%) |
+| #97784 ETH >= 1520 at 01-02 21:00 UTC (fox 60s VWAP) | reduce | 20.6c (13.8c-29.6c) | 22.9c / 26.1c | ask 7 @ 38.3c (reduce, kept) | 7 YES @ 44.4c | $3.11 | $0.00 | -2.45c (holding YES) | B tilt +3.00c (perp +1.87%) |
+| #98369 ETH >= 1525.7 at 01-03 06:00 UTC (daily) | reduce | 27.7c (21.2c-35.0c) | 24.9c / 31.2c | bid 8 @ 2.7c (reduce, kept) | 8 NO @ 42.5c | $3.40 | $0.00 | +2.35c (holding NO) | B tilt +3.00c (perp +1.87%) |
+| #98373 SOL >= 57.39 at 01-03 06:00 UTC (daily) | reduce | 42.0c (39.6c-44.3c) | 37.0c / 45.5c | bid 9 @ 10.9c (reduce, kept) | 9 NO @ 35.7c | $3.22 | $0.00 | +1.10c (holding NO) | A control (perp +1.44%) |
 
-- **#97784 model:** perp 1501.45, sigma 59.7% (realized 50.5%, book-implied 73.5%, realized weight 0.60), half-width 7.6c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL ETH perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap -2.1 bp (190 prints), 60s averaging in the variance; `perp:ETH|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=ETH|seconds:60|threshold:1520|time:20270102-2100`
-- **#98369 model:** perp 1501.45, sigma 62.0% (realized 50.5%, book-implied 73.5%, realized weight 0.50), half-width 6.6c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:ETH|expiry:20270103-0600|targetPrice:1525.7|period:1d`
-- **#98373 model:** perp 56.9395, sigma 51.3% (realized 56.8%, book-implied 45.8%, realized weight 0.50), half-width 4.7c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:SOL|expiry:20270103-0600|targetPrice:57.39|period:1d`
-- **#98513 model:** perp 46690, sigma 49.4% (realized 47.1%, book-implied 52.7%, realized weight 0.60), half-width 7.5c (width x1.00), fee x2; type crypto binary; competition score 3.767 (0 bot/two-sided makers); `perp:BTC|priceDescription:the Hyperliquid BTC perp trade|seconds:90|threshold:47500|time:20270103-0800`
-- **#98512 model:** perp 46690, sigma 49.4% (realized 47.1%, book-implied 52.7%, realized weight 0.60), half-width 7.4c (width x1.00), fee x2; type crypto binary; competition score 3.467 (0 bot/two-sided makers); `perp:BTC|priceDescription:the Hyperliquid BTC perp trade|seconds:90|threshold:46000|time:20270103-0800`
+- **#97784 model:** perp 1500.5, sigma 60.1% (realized 50.7%, book-implied 74.1%, realized weight 0.60), half-width 7.9c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL ETH perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +1.4 bp (167 prints), 60s averaging in the variance; `perp:ETH|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=ETH|seconds:60|threshold:1520|time:20270102-2100`
+- **#98369 model:** perp 1500.5, sigma 62.4% (realized 50.7%, book-implied 74.1%, realized weight 0.50), half-width 6.9c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:ETH|expiry:20270103-0600|targetPrice:1525.7|period:1d`
+- **#98373 model:** perp 57.1655, sigma 51.7% (realized 56.8%, book-implied 46.6%, realized weight 0.50), half-width 3.4c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:SOL|expiry:20270103-0600|targetPrice:57.39|period:1d`
 
 ## Competition filter (this run)
 
@@ -37,28 +33,31 @@ Not-held markets that passed the other filters, scored on public prints of the l
 
 | Market | Spread | Prints | Known bots | Two-sided makers | Score | Result |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| #98513 BTC >= 47500 at 01-03 08:00 UTC (skew) | 11.3c | 16 | 0 | 0 | 3.767 | ok |
-| #98512 BTC >= 46000 at 01-03 08:00 UTC (skew) | 10.4c | 10 | 0 | 0 | 3.467 | ok |
-| #97796 HYPE >= 68 at 01-02 21:00 UTC (fox 60s VWAP) | 3.8c | 10 | 0 | 1 | 1.527 | ok |
-| #97787 ETH >= 1480 at 01-02 21:00 UTC (fox 60s VWAP) | 4.2c | 20 | 0 | 1 | 1.405 | ok |
-| #97793 BTC >= 46500 at 01-02 21:00 UTC (fox 60s VWAP) | 3.8c | 20 | 0 | 1 | 1.091 | ok |
-| #97794 HYPE >= 69 at 01-02 21:00 UTC (fox 60s VWAP) | 3.1c | 12 | 0 | 1 | 1.024 | ok |
-| #97792 BTC >= 47000 at 01-02 21:00 UTC (fox 60s VWAP) | 2.8c | 20 | 0 | 1 | 0.797 | ok |
-| #87788 xyz:ANT >= 155 at 01-08 21:00 UTC (skew) | 15.3c | 0 | 0 | 0 | 0 | ok |
-| #98366 BTC >= 46853 at 01-03 06:00 UTC (daily) | 1.6c | 20 | 0 | 1 | 0.366 | competition: spread under 2c |
+| #98513 BTC >= 47500 at 01-03 08:00 UTC (skew) | 9.0c | 16 | 0 | 0 | 3 | ok |
+| #98512 BTC >= 46000 at 01-03 08:00 UTC (skew) | 8.9c | 10 | 0 | 0 | 2.967 | ok |
+| #98515 BTC >= 48000 at 01-03 08:00 UTC (skew) | 8.7c | 14 | 0 | 0 | 2.9 | ok |
+| #97787 ETH >= 1480 at 01-02 21:00 UTC (fox 60s VWAP) | 4.8c | 20 | 0 | 1 | 1.591 | ok |
+| #97789 BTC >= 47500 at 01-02 21:00 UTC (fox 60s VWAP) | 4.0c | 20 | 0 | 1 | 1.342 | ok |
+| #97796 HYPE >= 68 at 01-02 21:00 UTC (fox 60s VWAP) | 4.0c | 16 | 0 | 1 | 1.334 | ok |
+| #97793 BTC >= 46500 at 01-02 21:00 UTC (fox 60s VWAP) | 3.9c | 20 | 0 | 1 | 1.305 | ok |
+| #97794 HYPE >= 69 at 01-02 21:00 UTC (fox 60s VWAP) | 3.7c | 20 | 0 | 1 | 1.057 | ok |
+| #97795 HYPE >= 70 at 01-02 21:00 UTC (fox 60s VWAP) | 3.2c | 14 | 0 | 1 | 1.051 | ok |
+| #97792 BTC >= 47000 at 01-02 21:00 UTC (fox 60s VWAP) | 3.2c | 20 | 0 | 1 | 0.804 | ok |
+| #87788 xyz:ANT >= 155 at 01-08 21:00 UTC (skew) | 23.2c | 0 | 0 | 0 | 0 | ok |
+| #98366 BTC >= 46853 at 01-03 06:00 UTC (daily) | 1.6c | 20 | 0 | 1 | 0.635 | competition: spread under 2c |
 
 ## Why markets were skipped (this run)
 
 | Reason | Markets |
 | :--- | ---: |
 | type sports | 224 |
-| 24h volume < $200 | 94 |
-| under 6h to expiry | 65 |
+| 24h volume < $200 | 84 |
+| under 6h to expiry | 76 |
 | type other | 51 |
 | type touch | 35 |
 | type range/scalar | 29 |
-| empty/one-sided book | 13 |
-| crypto market not daily | 6 |
+| empty/one-sided book | 10 |
+| shock breaker: pause | 10 |
 | competition: spread under 2c | 1 |
 | US hours: weekend | 1 |
 
