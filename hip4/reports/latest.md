@@ -1,31 +1,31 @@
 # HIP-4 paper market-maker: latest run
 
-Run 5543 at 2027-01-02 16:13 UTC. **Paper only**: no wallet, no real orders.
+Run 5686 at 2027-01-02 17:13 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** OK
 - **Markets worked:** 3 of max 8
 - **Quotes resting:** 3 (0 new, 3 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #97784 7 YES @ 44.4c; #98369 8 NO @ 42.5c; #98373 9 NO @ 35.7c
-- **Equity:** $18.88 vs $30.00 start ($-11.12); cash $6.12, inventory $12.76
-- **PnL:** realized $-14.15 (after fees), unrealized $+3.03; fees paid $0.0234
+- **Equity:** $19.31 vs $30.00 start ($-10.69); cash $6.12, inventory $13.19
+- **PnL:** realized $-14.15 (after fees), unrealized $+3.46; fees paid $0.0234
 - **Drawdown guard:** ok
-- **Trading rules:** on; US regular session closed (weekend); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: #97784 until 16:25 UTC (ETH perp moved 2.02% in 10 min (> 1%)); #98512 until 16:28 UTC (BTC perp moved 1.86% in 10 min (> 1%)); #97796 until 16:16 UTC (HYPE perp moved 1.03% in 10 min (> 1%)); #97794 until 16:18 UTC (HYPE perp moved 1.37% in 10 min (> 1%)); #98366 until 16:22 UTC (BTC perp moved 1.05% in 10 min (> 1%)); #98515 until 16:23 UTC (BTC perp moved 2.18% in 10 min (> 1%)); #97795 until 16:23 UTC (HYPE perp moved 2.64% in 10 min (> 1%)); #97789 until 16:23 UTC (BTC perp moved 2.18% in 10 min (> 1%)); #98369 until 16:25 UTC (ETH perp moved 2.02% in 10 min (> 1%)); #98373 until 16:25 UTC (SOL perp moved 1.66% in 10 min (> 1%)); #98513 until 16:28 UTC (BTC perp moved 1.86% in 10 min (> 1%)); #97787 until 16:28 UTC (ETH perp moved 1.82% in 10 min (> 1%)); #97793 until 16:28 UTC (BTC perp moved 1.86% in 10 min (> 1%)); #97792 until 16:28 UTC (BTC perp moved 1.86% in 10 min (> 1%))
-- **Exit guard:** #97784 exit guard: held ask at 38.3c (wanted 26.1c; shock breaker pause); #98369 exit guard: held bid at 2.7c (wanted 23.1c; shock breaker pause); #98373 exit guard: held bid at 10.8c (wanted 37.0c; shock breaker pause)
-- **Headlines:** 1 checked, 0 flagged, pauses active: none
-- **Notes:** #97784 shock breaker until 16:25 UTC (ETH perp moved 2.02% in 10 min (> 1%)): closing quotes only; #98369 shock breaker until 16:25 UTC (ETH perp moved 2.02% in 10 min (> 1%)): closing quotes only; #98373 shock breaker until 16:25 UTC (SOL perp moved 1.66% in 10 min (> 1%)): closing quotes only; #97784 exit guard: held ask at 38.3c (wanted 26.1c; shock breaker pause); #98369 exit guard: held bid at 2.7c (wanted 23.1c; shock breaker pause); #98373 exit guard: held bid at 10.8c (wanted 37.0c; shock breaker pause)
+- **Trading rules:** on; US regular session closed (weekend); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
+- **Exit guard:** #97784 exit guard: step-limited ask to 23.3c (wanted 18.9c; previous 26.3c, max step); #98369 exit guard: step-limited bid to 12.6c (wanted 16.4c; previous 9.6c, max step); #98373 exit guard: step-limited bid to 22.8c (wanted 30.7c; previous 19.8c, max step)
+- **Headlines:** 5 checked, 1 flagged, pauses active: BTC until 18:03 UTC, HYPE until 18:13 UTC
+- **Notes:** #97794 headline tripwire: opening quotes paused until 2027-01-02 18:13 UTC; `Crude contract on Hyperliquid briefly tops $100 after fresh U.S. strikes on Iran - PrimeXBT — Fresh U.S. strikes on Iran causing crude contracts on Hyperliquid to spike to $100 is a major geopolitical and market event.`; #98515 headline tripwire: opening quotes paused until 2027-01-02 18:03 UTC; `Strikes on Iran sink Bitcoin below $47,000 - Crisis Monitor — Military strikes on Iran represent a major geopolitical crisis that immediately drives risk-off behavior and sinks Bitcoin prices.`; #98366 headline tripwire: opening quotes paused until 2027-01-02 18:03 UTC; `Strikes on Iran sink Bitcoin below $47,000 - Crisis Monitor — Military strikes on Iran represent a major geopolitical crisis that immediately drives risk-off behavior and sinks Bitcoin prices.`; #97795 headline tripwire: opening quotes paused until 2027-01-02 18:13 UTC; `Crude contract on Hyperliquid briefly tops $100 after fresh U.S. strikes on Iran - PrimeXBT — Fresh U.S. strikes on Iran causing crude contracts on Hyperliquid to spike to $100 is a major geopolitical and market event.`; #97792 headline tripwire: opening quotes paused until 2027-01-02 18:03 UTC; `Strikes on Iran sink Bitcoin below $47,000 - Crisis Monitor — Military strikes on Iran represent a major geopolitical crisis that immediately drives risk-off behavior and sinks Bitcoin prices.`; #97784 exit guard: step-limited ask to 23.3c (wanted 18.9c; previous 26.3c, max step); #98369 exit guard: step-limited bid to 12.6c (wanted 16.4c; previous 9.6c, max step); #98373 exit guard: step-limited bid to 22.8c (wanted 30.7c; previous 19.8c, max step)
 
 ## Markets
 
 | Market | State | Fair (band) | Book | Quotes | Position | Cost basis | Buying reserved | Inventory skew | Trend A/B |
 | :--- | :--- | ---: | :--- | :--- | :--- | ---: | ---: | ---: | :--- |
-| #97784 ETH >= 1520 at 01-02 21:00 UTC (fox 60s VWAP) | reduce | 20.6c (13.8c-29.6c) | 22.9c / 26.1c | ask 7 @ 38.3c (reduce, kept) | 7 YES @ 44.4c | $3.11 | $0.00 | -2.45c (holding YES) | B tilt +3.00c (perp +1.87%) |
-| #98369 ETH >= 1525.7 at 01-03 06:00 UTC (daily) | reduce | 27.7c (21.2c-35.0c) | 24.9c / 31.2c | bid 8 @ 2.7c (reduce, kept) | 8 NO @ 42.5c | $3.40 | $0.00 | +2.35c (holding NO) | B tilt +3.00c (perp +1.87%) |
-| #98373 SOL >= 57.39 at 01-03 06:00 UTC (daily) | reduce | 42.0c (39.6c-44.3c) | 37.0c / 45.5c | bid 9 @ 10.9c (reduce, kept) | 9 NO @ 35.7c | $3.22 | $0.00 | +1.10c (holding NO) | A control (perp +1.44%) |
+| #97784 ETH >= 1520 at 01-02 21:00 UTC (fox 60s VWAP) | reduce | 12.5c (7.0c-22.0c) | 14.8c / 19.0c | ask 7 @ 23.3c (reduce, kept) | 7 YES @ 44.4c | $3.11 | $0.00 | -2.33c (holding YES) | B tilt +2.76c (perp +0.34%) |
+| #98369 ETH >= 1525.7 at 01-03 06:00 UTC (daily) | reduce | 21.5c (14.7c-30.1c) | 21.3c / 22.3c | bid 8 @ 12.6c (reduce, kept) | 8 NO @ 42.5c | $3.40 | $0.00 | +2.61c (holding NO) | B tilt +2.19c (perp +0.34%) |
+| #98373 SOL >= 57.39 at 01-03 06:00 UTC (daily) | reduce | 37.0c (33.1c-40.9c) | 30.6c / 41.7c | bid 9 @ 22.5c (reduce, kept) | 9 NO @ 35.7c | $3.22 | $0.00 | +1.42c (holding NO) | A control (perp +0.42%) |
 
-- **#97784 model:** perp 1500.5, sigma 60.1% (realized 50.7%, book-implied 74.1%, realized weight 0.60), half-width 7.9c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL ETH perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +1.4 bp (167 prints), 60s averaging in the variance; `perp:ETH|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=ETH|seconds:60|threshold:1520|time:20270102-2100`
-- **#98369 model:** perp 1500.5, sigma 62.4% (realized 50.7%, book-implied 74.1%, realized weight 0.50), half-width 6.9c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:ETH|expiry:20270103-0600|targetPrice:1525.7|period:1d`
-- **#98373 model:** perp 57.1655, sigma 51.7% (realized 56.8%, book-implied 46.6%, realized weight 0.50), half-width 3.4c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:SOL|expiry:20270103-0600|targetPrice:57.39|period:1d`
+- **#97784 model:** perp 1497.45, sigma 56.0% (realized 50.7%, book-implied 63.8%, realized weight 0.60), half-width 7.5c (width x1.00), fee x2; type crypto daily (fox VWAP); reference **proxy: HL ETH perp mid (Outfox index = 1s VWAP of these perp trades)**, recent-print VWAP gap +2.3 bp (168 prints), 60s averaging in the variance; `perp:ETH|priceDescription:trade-second-vwap-v2 price grid https://outfox.trade/explorer/?perp=ETH|seconds:60|threshold:1520|time:20270102-2100`
+- **#98369 model:** perp 1497.45, sigma 57.3% (realized 50.7%, book-implied 63.8%, realized weight 0.50), half-width 7.7c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:ETH|expiry:20270103-0600|targetPrice:1525.7|period:1d`
+- **#98373 model:** perp 57.012, sigma 53.6% (realized 57.1%, book-implied 50.1%, realized weight 0.50), half-width 4.4c (width x1.00), fee x1; type crypto daily; `class:priceBinary|underlying:SOL|expiry:20270103-0600|targetPrice:57.39|period:1d`
 
 ## Competition filter (this run)
 
@@ -33,33 +33,33 @@ Not-held markets that passed the other filters, scored on public prints of the l
 
 | Market | Spread | Prints | Known bots | Two-sided makers | Score | Result |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| #98513 BTC >= 47500 at 01-03 08:00 UTC (skew) | 9.0c | 16 | 0 | 0 | 3 | ok |
-| #98512 BTC >= 46000 at 01-03 08:00 UTC (skew) | 8.9c | 10 | 0 | 0 | 2.967 | ok |
-| #98515 BTC >= 48000 at 01-03 08:00 UTC (skew) | 8.7c | 14 | 0 | 0 | 2.9 | ok |
-| #97787 ETH >= 1480 at 01-02 21:00 UTC (fox 60s VWAP) | 4.8c | 20 | 0 | 1 | 1.591 | ok |
-| #97789 BTC >= 47500 at 01-02 21:00 UTC (fox 60s VWAP) | 4.0c | 20 | 0 | 1 | 1.342 | ok |
-| #97796 HYPE >= 68 at 01-02 21:00 UTC (fox 60s VWAP) | 4.0c | 16 | 0 | 1 | 1.334 | ok |
-| #97793 BTC >= 46500 at 01-02 21:00 UTC (fox 60s VWAP) | 3.9c | 20 | 0 | 1 | 1.305 | ok |
-| #97794 HYPE >= 69 at 01-02 21:00 UTC (fox 60s VWAP) | 3.7c | 20 | 0 | 1 | 1.057 | ok |
-| #97795 HYPE >= 70 at 01-02 21:00 UTC (fox 60s VWAP) | 3.2c | 14 | 0 | 1 | 1.051 | ok |
-| #97792 BTC >= 47000 at 01-02 21:00 UTC (fox 60s VWAP) | 3.2c | 20 | 0 | 1 | 0.804 | ok |
-| #87788 xyz:ANT >= 155 at 01-08 21:00 UTC (skew) | 23.2c | 0 | 0 | 0 | 0 | ok |
-| #98366 BTC >= 46853 at 01-03 06:00 UTC (daily) | 1.6c | 20 | 0 | 1 | 0.635 | competition: spread under 2c |
+| #94858 xyz:SP500 >= 7240 at 01-06 21:00 UTC (skew) | 17.0c | 2 | 0 | 0 | 5 | ok |
+| #98513 BTC >= 47500 at 01-03 08:00 UTC (skew) | 12.3c | 16 | 0 | 0 | 4.1 | ok |
+| #98515 BTC >= 48000 at 01-03 08:00 UTC (skew) | 12.2c | 14 | 0 | 0 | 4.067 | ok |
+| #98512 BTC >= 46000 at 01-03 08:00 UTC (skew) | 12.1c | 12 | 0 | 0 | 4.033 | ok |
+| #98366 BTC >= 46853 at 01-03 06:00 UTC (daily) | 2.6c | 20 | 0 | 0 | 1.713 | ok |
+| #97795 HYPE >= 70 at 01-02 21:00 UTC (fox 60s VWAP) | 4.6c | 20 | 0 | 1 | 1.526 | ok |
+| #97789 BTC >= 47500 at 01-02 21:00 UTC (fox 60s VWAP) | 4.6c | 20 | 0 | 1 | 1.523 | ok |
+| #97787 ETH >= 1480 at 01-02 21:00 UTC (fox 60s VWAP) | 4.5c | 20 | 0 | 1 | 1.492 | ok |
+| #97793 BTC >= 46500 at 01-02 21:00 UTC (fox 60s VWAP) | 3.1c | 20 | 0 | 1 | 1.03 | ok |
+| #97794 HYPE >= 69 at 01-02 21:00 UTC (fox 60s VWAP) | 2.8c | 30 | 0 | 1 | 0.801 | ok |
+| #97792 BTC >= 47000 at 01-02 21:00 UTC (fox 60s VWAP) | 2.6c | 20 | 0 | 1 | 0.658 | ok |
+| #87788 xyz:ANT >= 155 at 01-08 21:00 UTC (skew) | 15.4c | 0 | 0 | 0 | 0 | ok |
 
 ## Why markets were skipped (this run)
 
 | Reason | Markets |
 | :--- | ---: |
 | type sports | 224 |
-| 24h volume < $200 | 84 |
+| 24h volume < $200 | 82 |
 | under 6h to expiry | 76 |
 | type other | 51 |
-| type touch | 35 |
+| type touch | 34 |
 | type range/scalar | 29 |
-| empty/one-sided book | 10 |
-| shock breaker: pause | 10 |
-| competition: spread under 2c | 1 |
-| US hours: weekend | 1 |
+| empty/one-sided book | 12 |
+| crypto market not daily | 8 |
+| headline tripwire | 5 |
+| US hours: weekend | 2 |
 
 ## Self-grading
 
