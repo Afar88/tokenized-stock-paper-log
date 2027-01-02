@@ -7,16 +7,16 @@ Pretend money only: logs from the [tokenized-stock-scanner](https://github.com/A
 Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no orders). Source: branch `hip4-data`; reports in [hip4/reports/](hip4/reports/), latest run in [hip4/reports/latest.md](hip4/reports/latest.md).
 
 - **Days covered:** 6 (2026-12-28 to 2027-01-02); started 2026-12-28T23:05 UTC
-- **Runs:** 4815 (NO_MARKET 49, OK 4161, PAUSED 605)
-- **Quotes posted:** 7482; **fills:** 22 (155 shares); **settlements:** 7
+- **Runs:** 4959 (NO_MARKET 49, OK 4305, PAUSED 605)
+- **Quotes posted:** 7845; **fills:** 23 (164 shares); **settlements:** 7
 - **Fees paid:** $0.0234
-- **PnL:** realized $-14.15 (after fees), unrealized $+0.00
-- **Equity:** $15.85 vs $30.00 start ($-14.15, -47.16%)
-- **Latest run (2027-01-02 11:13 UTC):** OK, market #97774 ETH >= 1560 at 01-02 21:00 UTC (fox 60s VWAP); #98369 ETH >= 1525.7 at 01-03 06:00 UTC (daily); #98373 SOL >= 57.39 at 01-03 06:00 UTC (daily), 3 quotes, inventory flat
+- **PnL:** realized $-14.15 (after fees), unrealized $+0.47
+- **Equity:** $16.32 vs $30.00 start ($-13.68, -45.60%)
+- **Latest run (2027-01-02 12:13 UTC):** OK, market #98373 SOL >= 57.39 at 01-03 06:00 UTC (daily); #97774 ETH >= 1560 at 01-02 21:00 UTC (fox 60s VWAP); #97792 BTC >= 47000 at 01-02 21:00 UTC (fox 60s VWAP); #98369 ETH >= 1525.7 at 01-03 06:00 UTC (daily), 5 quotes, inventory #98373 9 NO @ 35.7c
 
 | Day | Runs | Quotes | Fills | Settlements | Fees | Realized | Equity at end |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| [2027-01-02](hip4/reports/2027-01-02.md) | 148 | 49 | 0 | 1 | $0.0056 | $+4.81 | $15.85 |
+| [2027-01-02](hip4/reports/2027-01-02.md) | 292 | 412 | 1 | 1 | $0.0056 | $+4.81 | $16.32 |
 | [2027-01-01](hip4/reports/2027-01-01.md) | 958 | 1360 | 1 | 0 | $0.0000 | $+0.00 | $11.05 |
 | [2026-12-31](hip4/reports/2026-12-31.md) | 1366 | 2345 | 4 | 4 | $0.0026 | $-10.72 | $11.05 |
 | [2026-12-30](hip4/reports/2026-12-30.md) | 1346 | 3019 | 4 | 1 | $0.0002 | $-3.06 | $18.12 |
@@ -25,17 +25,17 @@ Pretend $30 quoting Hyperliquid HIP-4 outcome markets (public data, no keys, no 
 
 ### Self-grading
 
-- **Fills graded:** 22 of 22 (155 shares); timed markouts ok 63, pending 0, missing 3. Markout = PnL per share vs our fill price, from our side, against the later book mid (share-weighted).
+- **Fills graded:** 23 of 23 (164 shares); timed markouts ok 65, pending 1, missing 3. Markout = PnL per share vs our fill price, from our side, against the later book mid (share-weighted).
 
 | Market type | Side | +10m | +30m | +60m | At settlement |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| crypto daily | ask | -2.24c (n=3) | -4.46c (n=4) | -3.47c (n=4) | -8.18c (n=4) |
+| crypto daily | ask | +0.92c (n=4) | -1.02c (n=5) | -3.47c (n=4) | -8.18c (n=4) |
 | crypto daily | bid | +0.97c (n=1) | -5.05c (n=2) | -9.19c (n=2) | -23.84c (n=2) |
 | crypto_fox_vwap | ask | -8.69c (n=1) | -7.01c (n=1) | -10.33c (n=1) | -46.86c (n=1) |
 | crypto_fox_vwap | bid | -7.26c (n=3) | -9.56c (n=3) | -13.31c (n=3) | -10.32c (n=3) |
 | stock/index binary | ask | +0.74c (n=4) | -2.96c (n=4) | -3.37c (n=4) | +43.23c (n=4) |
 | stock/index binary | bid | -3.44c (n=7) | -7.29c (n=8) | -7.74c (n=8) | -34.12c (n=8) |
-| **all** |  | -2.40c (n=19) | -5.90c (n=22) | -6.84c (n=22) | -9.11c (n=22) |
+| **all** |  | -1.68c (n=20) | -5.15c (n=23) | -6.84c (n=22) | -9.11c (n=22) |
 
 - **Calibration:** 76 settled markets scored; model Brier 0.1329 vs book Brier 0.1403 (log loss 0.4120 vs 0.4397); lower is better.
 
