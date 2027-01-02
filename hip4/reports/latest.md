@@ -1,29 +1,29 @@
 # HIP-4 paper market-maker: latest run
 
-Run 4658 at 2027-01-01 23:13 UTC. **Paper only**: no wallet, no real orders.
+Run 4670 at 2027-01-02 00:13 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** PAUSED
 - **Markets worked:** 0 of max 8
 - **Quotes resting:** 0 (0 new, 0 kept from earlier runs)
 - **Fills this run:** none
 - **Inventory:** #96901 8 NO @ 39.9c
-- **Equity:** $14.76 vs $30.00 start ($-15.24); cash $7.86, inventory $6.90
-- **PnL:** realized $-18.95 (after fees), unrealized $+3.71; fees paid $0.0178
+- **Equity:** $11.05 vs $30.00 start ($-18.95); cash $7.86, inventory $3.19
+- **PnL:** realized $-18.95 (after fees), unrealized $+0.00; fees paid $0.0178
 - **Drawdown guard:** paused
 - **Trading rules:** on; US regular session closed (NYSE holiday); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
 - **Headlines:** 0 checked, 0 flagged, pauses active: none
-- **Notes:** drawdown pause until 2027-01-02 11:00 UTC
+- **Notes:** #96901 empty/one-sided book; marked at cost; drawdown pause until 2027-01-02 11:00 UTC
 
 ## Why markets were skipped (this run)
 
 | Reason | Markets |
 | :--- | ---: |
-| type sports | 189 |
-| 24h volume < $200 | 140 |
-| type other | 41 |
+| type sports | 186 |
+| 24h volume < $200 | 136 |
+| type other | 40 |
 | type range/scalar | 29 |
 | type touch | 28 |
-| under 6h to expiry | 9 |
+| under 6h to expiry | 12 |
 | under 1h to expiry | 5 |
 | type external-feed | 3 |
 
@@ -63,13 +63,14 @@ Run 4658 at 2027-01-01 23:13 UTC. **Paper only**: no wallet, no real orders.
 | Market type | Width x | Realized-vol weight | Graded fills (gate) | Avg +30m markout | Settlements (gate) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | crypto daily | 1.00 | 0.50 | 6/30 | -4.65c | 9/20 |
-| crypto binary | 1.00 | 0.55 | 0/30 | n/a | 20/20 |
+| crypto binary | 1.00 | 0.60 | 0/30 | n/a | 20/20 |
 | stock/index binary | 1.00 | 0.50 | 12/30 | -5.67c | 2/20 |
 | crypto daily (fox VWAP) | 1.00 | 0.60 | 4/30 | -8.87c | 38/20 |
 
 Tuning changes (latest 10):
+- 01-02 00:03 UTC crypto binary vol_w 0.55 -> 0.6: realized-vol fair Brier 0.1455 beats book-implied 0.1652 over 20 settlements: more realized
 - 01-01 21:18 UTC crypto binary vol_w 0.5 -> 0.55: realized-vol fair Brier 0.1455 beats book-implied 0.1652 over 20 settlements: more realized
 - 01-01 00:02 UTC crypto daily (fox VWAP) vol_w 0.55 -> 0.6: realized-vol fair Brier 0.0619 beats book-implied 0.0721 over 27 settlements: more realized
 - 12-31 21:02 UTC crypto daily (fox VWAP) vol_w 0.5 -> 0.55: realized-vol fair Brier 0.0664 beats book-implied 0.0764 over 25 settlements: more realized
 
-Today's runs: [2027-01-01.md](2027-01-01.md).
+Today's runs: [2027-01-02.md](2027-01-02.md).
