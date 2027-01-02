@@ -1,6 +1,6 @@
 # HIP-4 paper market-maker: latest run
 
-Run 4760 at 2027-01-02 07:43 UTC. **Paper only**: no wallet, no real orders.
+Run 4766 at 2027-01-02 08:13 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** PAUSED
 - **Markets worked:** 0 of max 8
@@ -18,12 +18,12 @@ Run 4760 at 2027-01-02 07:43 UTC. **Paper only**: no wallet, no real orders.
 
 | Reason | Markets |
 | :--- | ---: |
-| type sports | 177 |
-| 24h volume < $200 | 124 |
-| type other | 40 |
+| type sports | 225 |
+| 24h volume < $200 | 128 |
+| type other | 51 |
 | type touch | 29 |
 | type range/scalar | 29 |
-| under 6h to expiry | 14 |
+| under 6h to expiry | 9 |
 | under 1h to expiry | 5 |
 | type external-feed | 3 |
 
@@ -41,29 +41,29 @@ Run 4760 at 2027-01-02 07:43 UTC. **Paper only**: no wallet, no real orders.
 | stock/index binary | bid (bought YES) | -3.44c (n=7) | -7.29c (n=8) | -7.74c (n=8) | -34.12c (n=8) |
 | **all** |  | -2.40c (n=19) | -5.90c (n=22) | -6.84c (n=22) | -9.11c (n=22) |
 
-- **Calibration:** 75 settled markets scored (model fair and book mid from our last snapshot before expiry); 11 priced markets not settled/scored yet. Lower is better.
+- **Calibration:** 76 settled markets scored (model fair and book mid from our last snapshot before expiry); 10 priced markets not settled/scored yet. Lower is better.
 
 | Market type | Settled | Model Brier | Book Brier | Model log loss | Book log loss | Avg hours before expiry |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| crypto binary | 22 | 0.1590 | 0.1537 | 0.4799 | 0.4840 | 12.1 |
+| crypto binary | 23 | 0.1546 | 0.1477 | 0.4711 | 0.4687 | 12.5 |
 | crypto daily | 13 | 0.2128 | 0.2158 | 0.5994 | 0.6099 | 12.1 |
 | crypto daily (fox VWAP) | 38 | 0.0909 | 0.1095 | 0.3079 | 0.3626 | 6.3 |
 | stock/index binary | 2 | 0.1623 | 0.1512 | 0.4926 | 0.4634 | 6.5 |
-| **all** | 75 | 0.1339 | 0.1420 | 0.4138 | 0.4438 | |
+| **all** | 76 | 0.1329 | 0.1403 | 0.4120 | 0.4397 | |
 
 - **Trend-tilt A/B test:** on. Group B moves S by 0.5 x the perp's last 30-min return (fair change capped at 3c); group A gets no tilt. Groups are fixed per market by a hash of the outcome id; fills and markets from before the test are not counted.
 
 | Group | Fills (shares) | Avg +30m markout | Settled markets | Model Brier | Book Brier |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | A control | 5 (30) | -8.20c (n=5) | 33 | 0.1645 | 0.1748 |
-| B trend tilt | 4 (16) | -3.54c (n=4) | 30 | 0.1086 | 0.1211 |
+| B trend tilt | 4 (16) | -3.54c (n=4) | 31 | 0.1070 | 0.1177 |
 
 - **Auto-tuning:** on, gated. Width needs 30 graded fills per type (range 0.8-2, <= 0.1/day); vol blend needs 20 settlements per type (range 0.3-0.7, <= 0.05/day).
 
 | Market type | Width x | Realized-vol weight | Graded fills (gate) | Avg +30m markout | Settlements (gate) |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | crypto daily | 1.00 | 0.50 | 6/30 | -4.65c | 12/20 |
-| crypto binary | 1.00 | 0.60 | 0/30 | n/a | 20/20 |
+| crypto binary | 1.00 | 0.60 | 0/30 | n/a | 21/20 |
 | stock/index binary | 1.00 | 0.50 | 12/30 | -5.67c | 2/20 |
 | crypto daily (fox VWAP) | 1.00 | 0.60 | 4/30 | -8.87c | 38/20 |
 
