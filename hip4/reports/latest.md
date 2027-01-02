@@ -1,6 +1,6 @@
 # HIP-4 paper market-maker: latest run
 
-Run 4718 at 2027-01-02 04:13 UTC. **Paper only**: no wallet, no real orders.
+Run 4730 at 2027-01-02 05:13 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** PAUSED
 - **Markets worked:** 0 of max 8
@@ -10,7 +10,7 @@ Run 4718 at 2027-01-02 04:13 UTC. **Paper only**: no wallet, no real orders.
 - **Equity:** $11.05 vs $30.00 start ($-18.95); cash $7.86, inventory $3.19
 - **PnL:** realized $-18.95 (after fees), unrealized $+0.00; fees paid $0.0178
 - **Drawdown guard:** paused
-- **Trading rules:** on; US regular session closed (NYSE holiday); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
+- **Trading rules:** on; US regular session closed (weekend); next macro release NFP 2027-01-08 08:30 ET (crypto/index pause ±30/30 min); shock pauses: none
 - **Headlines:** 0 checked, 0 flagged, pauses active: none
 - **Notes:** #96901 empty/one-sided book; marked at cost; drawdown pause until 2027-01-02 11:00 UTC
 
@@ -18,7 +18,7 @@ Run 4718 at 2027-01-02 04:13 UTC. **Paper only**: no wallet, no real orders.
 
 | Reason | Markets |
 | :--- | ---: |
-| type sports | 182 |
+| type sports | 179 |
 | 24h volume < $200 | 126 |
 | type other | 40 |
 | type touch | 29 |
