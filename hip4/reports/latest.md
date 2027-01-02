@@ -1,6 +1,6 @@
 # HIP-4 paper market-maker: latest run
 
-Run 4766 at 2027-01-02 08:13 UTC. **Paper only**: no wallet, no real orders.
+Run 4778 at 2027-01-02 09:13 UTC. **Paper only**: no wallet, no real orders.
 
 - **Status:** PAUSED
 - **Markets worked:** 0 of max 8
@@ -19,7 +19,7 @@ Run 4766 at 2027-01-02 08:13 UTC. **Paper only**: no wallet, no real orders.
 | Reason | Markets |
 | :--- | ---: |
 | type sports | 225 |
-| 24h volume < $200 | 128 |
+| 24h volume < $200 | 127 |
 | type other | 51 |
 | type touch | 29 |
 | type range/scalar | 29 |
